@@ -36,12 +36,19 @@ Start with what the farmer wants to *use* the biogas for, then work backwards to
 
 ---
 
+```{figure} ../assets/gas-volume-how-it-works.png
+:alt: Gas volume — how it works, daily gas production, storage in the digester, and calculating Vg
+:width: 100%
+
+How gas volume works: daily production rate, storage in the bag, and the Vg = 0.04 × daily dung input formula.
+```
+
 ## Step 1: Assess Your Feedstock and Gas Needs
 
 Start by answering two simple questions:
 
-**1. How much waste do you produce each day?**
-(e.g. number of cows × kg of dung per day)
+**1. How much waste can you collect each day?**
+(e.g. number of cows × kg of dung per day, or buckets of dung per day. A typical 20-litre bucket of cow dung weighs approximately 20 kg.)
 
 **2. How much gas do you want to use?**
 (e.g. cooking time per day)
@@ -170,13 +177,6 @@ Vg = 0.04 × 20 = 0.8 m³/day
 ```
 
 Because gas is used daily, you only need to store about **⅔ to 1 day's worth of gas production**.
-
-```{figure} ../assets/gas-volume-how-it-works.png
-:alt: Gas volume — how it works, daily gas production, storage in the digester, and calculating Vg
-:width: 100%
-
-How gas volume works: daily production rate, storage in the bag, and the Vg = 0.04 × daily dung input formula.
-```
 
 ---
 
@@ -324,9 +324,9 @@ function dvCalc(){
   document.getElementById('dv-label-vg').setAttribute('y',top+gasH/2+4);
   document.getElementById('dv-label-vs').setAttribute('y',base-slurryH/2+4);
   var size,note;
-  if(total<=2.5){size='5 m³ (Five-Cow)';note='Suitable for cooking on one stove twice daily.';}
-  else if(total<=5){size='8 m³ (Eight-Cow)';note='Suitable for cooking plus some lighting or brooding.';}
-  else{size='13 m³ (Twenty-Cow)';note='Large installation — cooking, water heating and productive use.';}
+  if(total<=5){size='5 m³ (Five-Cow)';note='Suitable for cooking on one stove twice daily.';}
+  else if(total<=6){size='6 m³ (Six-Cow)';note='Suitable for cooking plus some lighting or brooding.';}
+  else{size='10 m³ (Twenty-Cow)';note='Large installation — cooking, water heating and productive use.';}
   document.getElementById('dv-rec').innerHTML='<strong style="color:#1b5e20;font-size:1rem;">&#x2705; Recommended: '+size+' digester</strong><br><span style="color:#2e7d32;font-size:0.85rem;">'+note+'</span>';
 }
 dvCalc();
@@ -337,9 +337,9 @@ dvCalc();
 
 | Name | Total Volume | Cows needed | Typical use |
 |---|---|---|---|
-| Five Cow | ~2 m³ | ~5 cows | Cooking twice daily on one stove |
-| Eight Cow | ~4 m³ | ~8 cows | Cooking + some lighting |
-| Twenty Cow | ~8 m³ | ~20 cows | Cooking + water heating |
+| Five Cow | ~5 m³ | ~5 cows | Cooking twice daily on one stove |
+| Six Cow | ~6 m³ | ~6 cows | Cooking + some lighting |
+| Twenty Cow | ~10 m³ | ~20 cows | Cooking + water heating |
 
 ```{figure} ../assets/feedstock-worksheet.jpg
 :alt: Feedstock and Biogas Needs Worksheet — daily feedstock available, current energy use, target biogas use

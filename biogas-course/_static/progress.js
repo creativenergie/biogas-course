@@ -368,6 +368,8 @@ window.biogasProgress = {
   validateCode,
   SESSIONS,
   BADGES,
+  // the Bio-Gaz game uses this for its shared leaderboard (empty in dev mode)
+  scriptUrl: _devMode ? '' : APPS_SCRIPT_URL,
 };
 
 // ── Boot ───────────────────────────────────────────────────────────────────
