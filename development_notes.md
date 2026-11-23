@@ -257,3 +257,34 @@ Course goes live at: `https://YOUR_USERNAME.github.io/biogas-course`
 - [ ] Video IDs replaced in sessions 7 and 8
 - [ ] All 11 GitHub Secrets added to the repo
 - [ ] `git push` triggers successful Actions build
+
+---
+
+## To Do (as of 23 November 2026)
+
+Work in progress is on the branch `course-feedback-and-game-update` (not yet merged into `main`, which would update the live site).
+
+### Before merging to `main`
+- [ ] Play the Bio-Gaz game end to end and review it
+- [ ] Expert review of the game dialogue and advice (all written by Claude)
+- [ ] Merge `course-feedback-and-game-update` into `main` (the site rebuilds automatically)
+
+### Shared leaderboard
+- [ ] Paste the new `apps-script/Code.gs` into the Apps Script editor
+- [ ] Deploy → Manage deployments → Edit → Version: New version → Deploy (keeps the same URL)
+- [ ] Check that a "GameScores" tab appears in the Google Sheet after the first finished game
+
+### Game content to confirm
+- [ ] Digester sizes: the game uses 4/8/15 m³, Session 2 uses 5/6/10 m³. Align them?
+- [ ] Session 2: the Twenty Cow digester is listed as 10 m³, which doesn't match the course formula (about 24 m³)
+- [ ] Equipment gas use and family income (only the brooder's 0.3 m³/hour and $220 come from the course; the lamp, chopper and dryer figures are estimates)
+- [ ] Game balance and difficulty after playtesting with learners (starting money: $150 cash + $300 loan fund; 8 weeks per village)
+
+### Fundraising (see `fundraising_ideas.md`)
+- [ ] Discuss with CREATIVenergie
+- [ ] Get: donation page link, charity name and number, one real impact figure, social handles and hashtag, logo
+- [ ] Then build: share my score, score card image, challenge a friend, help-a-real-family donate panel
+
+### Housekeeping
+- [ ] Bring the old `Biogas-wiki-broken-backup` folder up to date (git pull) or delete it
+- [ ] `.gitignore` lists `claude.md`; `CLAUDE.md` was force-added on purpose. Remove that line if the handover notes should stay in the repo
