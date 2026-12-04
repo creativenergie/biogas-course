@@ -230,6 +230,7 @@ async function handleResume() {
 }
 
 function showRegisteredView(name, code) {
+  if (window.biogasProgress?.unlock) window.biogasProgress.unlock();   // un-grey the course sections
   document.getElementById('reg-panel').style.display = 'none';
   const rp = document.getElementById('registered-panel');
   rp.style.display = 'block';

@@ -14,6 +14,81 @@ const NAME_KEY    = 'biogas_learner_name';
 const ACCESS_KEY  = 'biogas_access_granted';
 const CODE_CHARS  = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
 
+// ── Early lock (runs in <head>, before the page is drawn) ──────────────────
+// Course pages are hidden until a code is entered, so they never flash up first.
+// On the home page the course sections are greyed out and lead to the sign-up form.
+// (The stand-alone game at /game/ does not load this script, so it always works.)
+function bgPageKind(path) {
+  if (/\/digester-designer(\.html)?$/.test(path)) return 'public';
+  if (path === '/' || /\/(index|intro)\.html$/.test(path) || /\/biogas-course\/?$/.test(path)) return 'home';
+  return 'course';
+}
+function bgHasAccess() {
+  try { return localStorage.getItem(ACCESS_KEY) === 'true'; } catch (e) { return false; }
+}
+function bgIsCourseLink(u) {
+  if (u.origin !== location.origin || !/\.html$|\/$/.test(u.pathname)) return false;
+  if (u.pathname === location.pathname) return false;
+  return bgPageKind(u.pathname) === 'course' && !/\/game\//.test(u.pathname);
+}
+function bgUnlock() {
+  document.documentElement.classList.remove('bg-locked', 'bg-nocode');
+  document.querySelectorAll('.bg-lock-link').forEach(a => { a.classList.remove('bg-lock-link'); a.removeAttribute('title'); });
+}
+(function bgEarlyLock() {
+  if (window.__bgEarlyLock) return;            // the script is included twice
+  window.__bgEarlyLock = true;
+  if (bgHasAccess()) return;
+  const kind = bgPageKind(location.pathname);
+  if (kind === 'public') return;
+  // the game is free to play: without a code, the course's game page goes to the public game
+  if (/\/sessions\/game-biogaz\.html$/.test(location.pathname)) {
+    location.replace(new URL('../game/', location.href).href);
+    return;
+  }
+  const html = document.documentElement;
+  html.classList.add(kind === 'course' ? 'bg-locked' : 'bg-nocode');
+  const css = document.createElement('style');
+  css.textContent = `
+    html.bg-locked body > *:not(#biogas-access-overlay) { visibility: hidden !important; }
+    html.bg-locked #biogas-access-overlay { background: #f4f7f4 !important; }
+    html.bg-nocode a.bg-lock-link { opacity: 0.42; cursor: not-allowed; filter: grayscale(1); }
+    html.bg-nocode a.bg-lock-link:hover { text-decoration: none; }
+    html.bg-nocode .bd-sidebar-primary .bd-links::before {
+      content: '🔒 Register or enter your code to open the sessions';
+      display: block; font-size: 0.8rem; color: #2e7d32; background: #e8f5e9;
+      border-radius: 6px; padding: 0.45rem 0.6rem; margin: 0 0 0.6rem; line-height: 1.35; }
+    #bg-lock-hint { position: fixed; left: 50%; bottom: 1.2rem; transform: translateX(-50%); z-index: 99998;
+      background: #1b5e20; color: #fff; padding: 0.6rem 1rem; border-radius: 8px; font: 0.95rem sans-serif;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.25); max-width: 90vw; text-align: center; }`;
+  document.head.appendChild(css);
+
+  if (kind !== 'home') return;
+  // grey out the links into the course, and send clicks on them to the sign-up form
+  document.addEventListener('DOMContentLoaded', function () {
+    if (bgHasAccess()) return;
+    document.querySelectorAll('a[href]').forEach(a => {
+      let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (e) { return; }
+      if (/\/sessions\/game-biogaz\.html$/.test(u.pathname)) { a.href = new URL('game/', location.href).href; return; }
+      if (bgIsCourseLink(u)) { a.classList.add('bg-lock-link'); a.title = 'Register or enter your code to open this'; }
+    });
+  });
+  document.addEventListener('click', function (e) {
+    if (bgHasAccess()) return;
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+    if (!bgIsCourseLink(u) || /\/game\//.test(u.pathname)) return;
+    e.preventDefault(); e.stopPropagation();
+    const form = document.getElementById('reg-panel') || document.getElementById('reg-form');
+    if (form) form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    let hint = document.getElementById('bg-lock-hint');
+    if (!hint) { hint = document.createElement('div'); hint.id = 'bg-lock-hint'; document.body.appendChild(hint); }
+    hint.textContent = '🔒 Register (it\'s free) or enter your code to open the sessions.';
+    clearTimeout(hint._t); hint._t = setTimeout(() => hint.remove(), 4000);
+  }, true);
+})();
+
 const SESSIONS = [
   { key: 'session1', label: 'Session 1: Principles' },
   { key: 'session2', label: 'Session 2: Sizing' },
@@ -78,6 +153,7 @@ function isAccessGranted() {
 function grantAccess(code) {
   localStorage.setItem(ACCESS_KEY, 'true');
   if (code) localStorage.setItem(CODE_KEY, code);
+  bgUnlock();
   const overlay = document.getElementById('biogas-access-overlay');
   if (overlay) {
     overlay.style.opacity = '0';
@@ -364,6 +440,7 @@ window.biogasProgress = {
   setCourseCode,
   getLearnerName,
   grantAccess,
+  unlock: bgUnlock,
   registerCode,
   validateCode,
   SESSIONS,
