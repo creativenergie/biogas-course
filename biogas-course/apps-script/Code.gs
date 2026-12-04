@@ -26,6 +26,16 @@
  *   GET ?action=score&code=BG-XXXX&name=...&session=...&score=...
  *     → records a quiz score against the learner's row
  *     → {"success": true}
+ *
+ *   GET ?action=gamescore&player=...&n=...&score=...&vill=...&badges=...&weeks=...&end=...
+ *     → records one finished game of Bio-Gaz in the "GameScores" sheet and returns the leaderboards
+ *       player = random id the game keeps in the browser (not personal data)
+ *       n      = 0–99,999: the player's generated name (e.g. "Brave Sunrise Hornbill"); the name is
+ *                built here from the word lists below, so nobody can post their own text
+ *
+ *   GET ?action=leaderboard&player=...
+ *     → {"success": true, "month": [...top 10], "ever": [...top 10], "monthRank": 3, "everRank": 12, ...}
+ *       Each player appears once, with their best score. Playing again only moves you up if you beat it.
  */
 
 const SPREADSHEET_ID = '1phaxmLTgFGGhI2A24Lzt5H9UmszFu0RHmp7hjZbEPeo';
@@ -60,6 +70,15 @@ function doGet(e) {
         return respond({ success: false, error: 'Name and email are required.' });
       }
       return handleRegister(sheet, name, email, country);
+
+    } else if (action === 'gamescore') {
+      return handleGameScore(e.parameter);
+
+    } else if (action === 'gameplay') {
+      return handleGamePlay(e.parameter);
+
+    } else if (action === 'leaderboard') {
+      return respond(leaderboard(String(e.parameter.player || '')));
 
     } else if (action === 'score') {
       if (!code) return respond({ success: false, error: 'No code provided.' });
@@ -132,6 +151,147 @@ function handleScore(sheet, code, session, score) {
     }
   }
   return respond({ success: false, error: 'Code not found.' });
+}
+
+// ── Bio-Gaz game leaderboard ───────────────────────────────────────────────
+// These word lists MUST match LB_ADJ / LB_MID / LB_ANI in sessions/game-biogaz.md.
+// 50 × 40 × 50 = 100,000 names.
+const LB_ADJ=["Brave", "Bright", "Clever", "Cheerful", "Gentle", "Mighty", "Swift", "Wise", "Happy", "Lucky", "Bold", "Calm", "Kind", "Proud", "Quick", "Smart", "Steady", "Sunny", "Jolly", "Noble", "Busy", "Daring", "Eager", "Fearless", "Friendly", "Golden", "Grand", "Hardy", "Honest", "Humble", "Keen", "Lively", "Loyal", "Merry", "Nimble", "Patient", "Plucky", "Quiet", "Radiant", "Royal", "Shiny", "Speedy", "Sparkly", "Strong", "Super", "Tidy", "Trusty", "Witty", "Zesty", "Mellow"];
+const LB_MID=["Sunrise", "Sunset", "Baobab", "Acacia", "Mango", "Maize", "River", "Rain", "Thunder", "Valley", "Savanna", "Mountain", "Lake", "Forest", "Meadow", "Harvest", "Ember", "Flame", "Spark", "Breeze", "Desert", "Coffee", "Banana", "Cassava", "Millet", "Bean", "Lantern", "Comet", "Star", "Moon", "Cloud", "Rainbow", "Pebble", "Clay", "Bamboo", "Coral", "Jasmine", "Hibiscus", "Ginger", "Honey"];
+const LB_ANI=["Antelope", "Baboon", "Buffalo", "Bushbaby", "Caracal", "Chameleon", "Cheetah", "Crane", "Crocodile", "Dikdik", "Eagle", "Egret", "Eland", "Elephant", "Flamingo", "Gazelle", "Gecko", "Giraffe", "Gorilla", "Guineafowl", "Hippo", "Hornbill", "Hyena", "Ibis", "Impala", "Jackal", "Kingfisher", "Kudu", "Leopard", "Lion", "Meerkat", "Mongoose", "Okapi", "Oryx", "Ostrich", "Pangolin", "Parrot", "Pelican", "Porcupine", "Rhino", "Serval", "Starling", "Stork", "Sunbird", "Tortoise", "Turaco", "Warthog", "Weaver", "Wildebeest", "Zebra"];
+const GAME_SHEET = 'GameScores';
+const MAX_GAME_SCORE = 10000;
+
+function lbName(n) {
+  n = Math.max(0, Math.min(99999, Math.floor(n)));
+  return LB_ADJ[n % 50] + ' ' + LB_MID[Math.floor(n / 50) % 40] + ' ' + LB_ANI[Math.floor(n / 2000) % 50];
+}
+
+function monthKey(d) {
+  return Utilities.formatDate(d || new Date(), 'Etc/UTC', 'yyyy-MM');
+}
+
+function getGameSheet() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sheet = ss.getSheetByName(GAME_SHEET);
+  if (!sheet) {
+    sheet = ss.insertSheet(GAME_SHEET);
+    sheet.appendRow(['Time', 'Month', 'Player', 'Name no.', 'Name', 'Score', 'Villages done', 'Badges', 'Weeks', 'Ending']);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, 10).setFontWeight('bold').setBackground('#fff8e1');
+  }
+  return sheet;
+}
+
+function handleGameScore(p) {
+  const player = String(p.player || '');
+  const n      = parseInt(p.n, 10);
+  const score  = parseInt(p.score, 10);
+  if (!/^[a-z0-9]{8,24}$/.test(player)) return respond({ success: false, error: 'Bad player id.' });
+  if (!(n >= 0 && n <= 99999))          return respond({ success: false, error: 'Bad name.' });
+  if (!(score >= 0 && score <= MAX_GAME_SCORE)) return respond({ success: false, error: 'Bad score.' });
+  const vill   = Math.max(0, Math.min(3, parseInt(p.vill, 10) || 0));
+  const badges = Math.max(0, Math.min(8, parseInt(p.badges, 10) || 0));
+  const weeks  = Math.max(0, Math.min(99, parseInt(p.weeks, 10) || 0));
+  const end    = String(p.end || '').replace(/[^a-z]/g, '').slice(0, 12);
+
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const before = leaderboard(player);
+    const now = new Date();
+    getGameSheet().appendRow([now.toISOString(), monthKey(now), player, n, lbName(n), score, vill, badges, weeks, end]);
+    const after = leaderboard(player);
+    after.prevBest = before.myBest;
+    after.prevMonthBest = before.myMonthBest;
+    return respond(after);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ── Game plays ─────────────────────────────────────────────────────────────
+// One row each time someone starts the Bio-Gaz game. No personal details: just the game's random
+// player id, and whether they came from the course or from the public game link.
+// The "Game stats" sheet adds up the totals.
+const PLAY_SHEET  = 'GamePlays';
+const STATS_SHEET = 'Game stats';
+
+function getPlaySheet() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sheet = ss.getSheetByName(PLAY_SHEET);
+  if (!sheet) {
+    sheet = ss.insertSheet(PLAY_SHEET);
+    sheet.appendRow(['Time', 'Month', 'Player', 'From', 'Device']);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, 5).setFontWeight('bold').setBackground('#e8f5e9');
+  }
+  if (!ss.getSheetByName(STATS_SHEET)) {
+    const st = ss.insertSheet(STATS_SHEET);
+    const P = "'" + PLAY_SHEET + "'", S = "'" + GAME_SHEET + "'";
+    st.getRange(1, 1, 9, 2).setValues([
+      ['Bio-Gaz game', 'Total'],
+      ['Games started (all time)',        '=MAX(0,COUNTA(' + P + '!A:A)-1)'],
+      ['Different players (all time)',    '=IFERROR(COUNTUNIQUE(' + P + '!C2:C),0)'],
+      ['Games started this month',        '=COUNTIF(' + P + '!B:B,TEXT(TODAY(),"yyyy-mm"))'],
+      ['Different players this month',    '=IFERROR(COUNTUNIQUE(FILTER(' + P + '!C2:C,' + P + '!B2:B=TEXT(TODAY(),"yyyy-mm"))),0)'],
+      ['Started from the course',         '=COUNTIF(' + P + '!D:D,"course")'],
+      ['Started from the public link',    '=COUNTIF(' + P + '!D:D,"link")'],
+      ['Games played to the end',         '=MAX(0,COUNTA(' + S + '!A:A)-1)'],
+      ['Played on a phone',               '=COUNTIF(' + P + '!E:E,"phone")'],
+    ]);
+    st.getRange(1, 1, 1, 2).setFontWeight('bold').setBackground('#e8f5e9');
+    st.setColumnWidth(1, 240);
+  }
+  return sheet;
+}
+
+function handleGamePlay(p) {
+  const player = String(p.player || '');
+  if (!/^[a-z0-9]{8,24}$/.test(player)) return respond({ success: false, error: 'Bad player id.' });
+  const from   = p.from === 'link' ? 'link' : 'course';
+  const device = p.device === 'phone' ? 'phone' : 'computer';
+  const now = new Date();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    getPlaySheet().appendRow([now.toISOString(), monthKey(now), player, from, device]);
+  } finally {
+    lock.releaseLock();
+  }
+  return respond({ success: true });
+}
+
+// Best score per player, ever and this month. The newest name a player used is shown.
+function leaderboard(player) {
+  const rows = getGameSheet().getDataRange().getValues().slice(1);
+  const mk = monthKey();
+  const latestName = {};
+  rows.forEach(function (r) { latestName[r[2]] = r[4]; });
+  function best(list) {
+    const m = {};
+    list.forEach(function (r) {
+      const id = r[2], sc = Number(r[5]);
+      if (!m[id] || sc > m[id].score) m[id] = { id: id, score: sc, vill: Number(r[6]), badges: Number(r[7]) };
+    });
+    return Object.keys(m).map(function (k) { return m[k]; }).sort(function (a, b) { return b.score - a.score; });
+  }
+  function top(arr) {
+    return arr.slice(0, 10).map(function (x) {
+      return { name: latestName[x.id], score: x.score, vill: x.vill, badges: x.badges, me: x.id === player };
+    });
+  }
+  function rankOf(arr) { const i = arr.findIndex(function (x) { return x.id === player; }); return i < 0 ? null : i + 1; }
+  const ever = best(rows), month = best(rows.filter(function (r) { return r[1] === mk; }));
+  const me = ever.find(function (x) { return x.id === player; });
+  const meM = month.find(function (x) { return x.id === player; });
+  return {
+    success: true,
+    ever: top(ever), month: top(month),
+    everRank: rankOf(ever), monthRank: rankOf(month),
+    everCount: ever.length, monthCount: month.length,
+    myBest: me ? me.score : null, myMonthBest: meM ? meM.score : null
+  };
 }
 
 // ── Email ──────────────────────────────────────────────────────────────────

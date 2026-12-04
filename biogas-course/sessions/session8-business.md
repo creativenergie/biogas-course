@@ -80,6 +80,13 @@ Trained technicians can offer:
 
 ### Case: A Typical 5-Cow Household Digester
 
+```{raw} html
+<div style="font-size:0.8rem;color:#5d4037;background:#fff8e1;border-left:4px solid #ffb300;border-radius:6px;padding:0.5rem 0.8rem;margin:0.8rem 0;">
+💱 <b>About these costs:</b> they are indicative, based on work carried out in 2025. Prices change over time, for example with inflation and exchange rates, so check current local prices before making decisions. Where costs were in Ugandan shillings (UGX), the US dollar amounts are based on an exchange rate of about <b>4,300 UGX to $1 in December 2026</b>.
+</div>
+```
+
+
 | Item | Before biogas | After biogas |
 |---|---|---|
 | Firewood cost (per month) | $15–25 | ~$0 |
@@ -87,7 +94,7 @@ Trained technicians can offer:
 | Time collecting firewood | 1–2 hours/day | 0 |
 | Cooking smoke exposure | Daily | Eliminated |
 
-**Annual savings: approximately $200–350 USD** — often comparable to the installation cost within the first year.
+**Annual savings: approximately $200–350** — often comparable to the installation cost within the first year.
 
 ---
 
@@ -228,14 +235,14 @@ Traditionally, biogas has been positioned as a cost-saving technology:
 
 > *"Save money on LPG or charcoal"* · *"Reduce your fuel expenses"*
 
-This positioning has limitations. If a family already spends little on fuel, the savings may not justify the digester investment (UGX 2.5 million for a typical 9 m³ system — a 12-year payback).
+This positioning has limitations. If a family already spends little on fuel, the savings may not justify the digester investment (about $580, or UGX 2.5 million, for a typical 9 m³ system — a 12-year payback).
 
 **Productive use changes this equation fundamentally.** It transforms biogas from a cost-saving technology into an income-generating asset:
 
 | Framing | Annual value | Payback period |
 |---|---|---|
-| Cost saving ("save on cooking fuel") | UGX 200,000/year | 12 years |
-| Income-generating ("brooding services + briquette sales") | UGX 3,200,000/year | **0.3 years** |
+| Cost saving ("save on cooking fuel") | $47 a year (UGX 200,000) | 12 years |
+| Income-generating ("brooding services + briquette sales") | $740 a year (UGX 3,200,000) | **0.3 years** |
 
 This reframing is critical for:
 
@@ -283,7 +290,7 @@ Download and complete this worksheet to build your own biogas business plan:
 
   <div class="quiz-question" data-question="s8q2" data-type="number"
        data-answer="275" data-tolerance="75"
-       data-hint="A typical 5-cow household saves $200–350 USD per year in firewood and fertiliser.">
+       data-hint="A typical 5-cow household saves $200–350 per year in firewood and fertiliser.">
     <p><strong><span class="q-type-badge num">Number</span> Q2. Approximately how much can a typical 5-cow household digester save per year in firewood and fertiliser costs (USD)?</strong></p>
     <input type="number" data-number="s8q2" placeholder="Enter USD" min="0" max="10000">
     <p class="quiz-input-hint">Give the approximate midpoint of the range mentioned in the session.</p>
@@ -343,7 +350,9 @@ Download and complete this worksheet to build your own biogas business plan:
 
 ## 🎮 Put It All Into Practice
 
-Ready to test everything you've learned? Play **Bio-Gaz: Village Energy Entrepreneur** — a simulation where you install digesters, train customers, and grow a biogas business across three villages.
+**First, test yourself:** can you remember every stage of building a digester, in the right order? Try [🏗️ Build a Digester](../build-a-digester.md). It takes about 5 minutes and gives you a score out of 19.
+
+Then play **Bio-Gaz: Village Energy Entrepreneur** — a simulation where you install digesters, train customers, and grow a biogas business across three villages.
 
 ```{raw} html
 <details style="border:2px solid #a5d6a7;border-radius:10px;margin:1rem 0;overflow:hidden;">

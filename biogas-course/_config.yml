@@ -55,6 +55,7 @@ sphinx:
     html_js_files:
       - progress.js
       - quiz.js
+      - offline.js
     html_css_files:
       - quiz.css
     html_theme_options:

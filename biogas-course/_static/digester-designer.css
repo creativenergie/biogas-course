@@ -1,0 +1,64 @@
+/* Biogas Digester Designer */
+#dd-app{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;color:#263238;margin:1rem 0 2rem;}
+#dd-app *{box-sizing:border-box;}
+.dd-loading,.dd-error{padding:1.2rem;border-radius:12px;background:#f1f8e9;}
+.dd-error{background:#ffebee;color:#b71c1c;}
+.dd-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:1rem;align-items:start;}
+@media (max-width:900px){.dd-grid{grid-template-columns:minmax(0,1fr);}}
+#dd-app .dd-form,#dd-app .dd-results,#dd-app .dd-card{min-width:0;max-width:100%;}
+@media (max-width:480px){.dd-choices{grid-template-columns:1fr;}.dd-hero b{font-size:1.6rem;}.dd-card{padding:0.75rem 0.7rem;}.dd-step-c input{width:3.4rem;}.dd-step-c button{width:2rem;height:2rem;}.dd-bar-row{grid-template-columns:4.5rem 1fr 4rem;}}
+.dd-results{position:sticky;top:1rem;}
+@media (max-width:900px){.dd-results{position:static;}}
+.dd-card{background:#fff;border:2px solid #c8e6c9;border-radius:14px;padding:0.9rem 1rem;margin-bottom:0.8rem;}
+.dd-card h3{margin:0 0 0.6rem;font-size:1.05rem;color:#1b5e20;display:flex;align-items:center;gap:0.5rem;}
+.dd-card h4{margin:0 0 0.4rem;font-size:0.98rem;color:#1b5e20;}
+.dd-num{display:inline-flex;width:1.6rem;height:1.6rem;border-radius:50%;background:#1b5e20;color:#fff;align-items:center;justify-content:center;font-size:0.85rem;}
+.dd-step{display:flex;align-items:center;justify-content:space-between;gap:0.6rem;padding:0.35rem 0;border-bottom:1px solid #f1f1f1;}
+.dd-step-l b{display:block;font-size:0.92rem;}
+.dd-step-l small,.dd-choice small{display:block;color:#78909c;font-size:0.75rem;}
+.dd-step-c{display:flex;align-items:center;gap:0.25rem;flex-shrink:0;}
+.dd-step-c button{width:2.2rem;height:2.2rem;border-radius:50%;border:2px solid #1b5e20;background:#fff;color:#1b5e20;font-size:1.2rem;font-weight:900;cursor:pointer;line-height:1;}
+.dd-step-c button:hover{background:#e8f5e9;}
+.dd-step-c input{width:4.2rem;text-align:center;font-size:1rem;font-weight:700;padding:0.35rem;border:2px solid #c8e6c9;border-radius:8px;}
+.dd-hint{font-size:0.8rem;color:#607d8b;margin:0.5rem 0 0.3rem;}
+.dd-more{margin-top:0.5rem;}
+.dd-more summary{cursor:pointer;font-weight:700;color:#2e7d32;font-size:0.88rem;padding:0.3rem 0;}
+.dd-app-row{display:grid;grid-template-columns:1fr auto auto;gap:0.5rem;align-items:center;padding:0.3rem 0;border-bottom:1px solid #f1f1f1;font-size:0.86rem;}
+.dd-app-row label{font-size:0.72rem;color:#78909c;display:flex;flex-direction:column;align-items:center;}
+.dd-app-row input{width:4rem;text-align:center;padding:0.3rem;border:2px solid #c8e6c9;border-radius:8px;font-weight:700;}
+@media (max-width:480px){.dd-app-row{grid-template-columns:1fr 1fr;}.dd-app-row>span{grid-column:1/-1;}}
+.dd-choices{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;}
+.dd-choice{display:flex;gap:0.5rem;align-items:flex-start;border:2px solid #e0e0e0;border-radius:10px;padding:0.55rem;cursor:pointer;}
+.dd-choice:has(input:checked){border-color:#1b5e20;background:#f1f8e9;}
+.dd-choice b{font-size:0.86rem;}
+#dd-country{width:100%;padding:0.55rem;border:2px solid #c8e6c9;border-radius:10px;font-size:0.92rem;background:#fff;}
+.dd-empty{text-align:center;color:#607d8b;padding:2rem 1rem;}
+.dd-hero{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;background:linear-gradient(135deg,#1b5e20,#43a047);border:none;color:#fff;}
+.dd-hero small{display:block;font-size:0.75rem;opacity:0.85;text-transform:uppercase;letter-spacing:0.05em;}
+.dd-hero b{display:block;font-size:2rem;font-weight:900;line-height:1.1;}
+.dd-hero span{font-size:0.78rem;opacity:0.9;}
+.dd-bal{border-width:2px;}
+.dd-bal-ok{border-color:#66bb6a;background:#f1f8e9;}.dd-bal-tight{border-color:#ffb74d;background:#fff8e1;}.dd-bal-short{border-color:#e57373;background:#ffebee;}.dd-bal-nouse{border-color:#90caf9;background:#e3f2fd;}
+.dd-bal-h{font-size:1.05rem;margin-bottom:0.3rem;}
+.dd-bal p{margin:0.3rem 0 0;font-size:0.86rem;}
+.dd-bars{margin:0.4rem 0;}
+.dd-bar-row{display:grid;grid-template-columns:5.5rem 1fr 4.5rem;gap:0.4rem;align-items:center;font-size:0.8rem;margin:0.2rem 0;}
+.dd-bar-row b{text-align:right;}
+.dd-bar{position:relative;height:0.9rem;background:#eceff1;border-radius:6px;overflow:hidden;}
+.dd-bar div{position:absolute;left:0;top:0;bottom:0;border-radius:6px;}
+.dd-bar-max{background:#c8e6c9;}.dd-bar-avg{background:#43a047;}.dd-bar-use{background:#fb8c00;}
+.dd-list{margin:0.2rem 0 0.4rem 1.1rem;padding:0;font-size:0.85rem;}
+.dd-small{font-size:0.78rem;color:#546e7a;margin:0.35rem 0 0;}
+.dd-svg{width:100%;height:auto;max-height:230px;display:block;margin:0.3rem 0;}
+.dd-table{width:100%;border-collapse:collapse;font-size:0.83rem;}
+.dd-table th{text-align:left;background:#e8f5e9;padding:0.35rem 0.4rem;}
+.dd-table td{padding:0.3rem 0.4rem;border-bottom:1px solid #f1f1f1;vertical-align:top;}
+.dd-table td:last-child,.dd-table th:last-child{text-align:right;}
+.dd-table td small{display:block;color:#90a4ae;font-size:0.7rem;}
+.dd-table tfoot td{font-weight:900;font-size:0.95rem;border-top:2px solid #1b5e20;border-bottom:none;}
+.dd-np{color:#bf360c;font-size:0.75rem;}
+.dd-warn{border-color:#e57373;background:#ffebee;}.dd-warn h4{color:#b71c1c;}.dd-warn p{margin:0;font-size:0.86rem;}
+.dd-actions{display:flex;gap:0.5rem;flex-wrap:wrap;}
+.dd-actions button{flex:1;min-width:10rem;padding:0.65rem;border-radius:10px;border:2px solid #1b5e20;background:#1b5e20;color:#fff;font-weight:800;cursor:pointer;font-size:0.9rem;}
+.dd-actions button+button{background:#fff;color:#1b5e20;}
+@media print{.dd-form,.dd-actions,#dd-shared{display:none!important;}.dd-grid{grid-template-columns:1fr;}.dd-results{position:static;}}

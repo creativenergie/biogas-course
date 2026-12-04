@@ -40,11 +40,22 @@ Airtightness is achieved two ways:
 - Maintaining the correct balance of input and output so the slurry always covers the throat, preventing gas escaping.
 
 ```{figure} ../assets/image3.png
-:alt: Sealed vs unsealed digester — airtightness comparison
+:alt: Cross-section of a fixed dome digester, shown full of slurry (sealed, top) and nearly empty (unsealed, bottom)
 :width: 90%
 
-A properly sealed digester retains all gas for cooking and productive use.
+Cross-section of a fixed dome digester. Top: full of slurry, so the gas is sealed in. Bottom: nearly empty, so the seal is broken and gas escapes.
 ```
+
+**What the diagram shows:** both pictures are cross-sections of a **fixed dome digester**, cut through the middle so you can see inside.
+
+- The **dome** at the top is where the biogas is stored.
+- The **green** area is the slurry (dung and water).
+
+**Top diagram: sealed.** The digester is full of slurry. The slurry covers the throat at the bottom of the inlet and outlet, which makes an airtight seal. Gas collects under the dome and can only leave through the gas pipe, so it can be used for cooking. As more dung and water go into the inlet each day, the slurry level rises. If it rises above the outlet height, the extra slurry overflows out of the outlet. That is normal.
+
+**Bottom diagram: unsealed.** The digester is almost empty and the slurry no longer covers the throat, so **the seal the slurry made has been broken**. Biogas now escapes through the outlet into the atmosphere instead of staying in the dome. You lose gas for cooking, and the methane that escapes is a strong greenhouse gas.
+
+The same rule applies to the expanding bag digester: always keep enough slurry in the digester to cover the throat.
 
 Before a bag digester is filled with slurry it must be tested for leaks — even a small hole in the seam will let gas escape and waste your energy. In **Session 7 (Building)** you will go through the full installation process step by step; this simulation shows you the testing method so you already understand what good airtightness looks and feels like before you get there.
 
@@ -77,19 +88,19 @@ Before a bag digester is filled with slurry it must be tested for leaks — even
       </defs>
 
       <!-- Bag body -->
-      <ellipse id="at2-bag" cx="260" cy="150" rx="148" ry="92"
+      <ellipse id="at2-bag" cx="260" cy="165" rx="148" ry="60"
                fill="#b2dfdb" stroke="#00796b" stroke-width="2.5" clip-path="url(#at2-clip)"/>
       <!-- Seam -->
-      <line x1="112" y1="150" x2="408" y2="150" stroke="#00695c" stroke-width="1"
+      <line x1="112" y1="165" x2="408" y2="165" stroke="#00695c" stroke-width="1"
             stroke-dasharray="5,3" clip-path="url(#at2-clip)"/>
-      <text x="260" y="143" text-anchor="middle" font-size="11" fill="#004d40" font-weight="700">GAS BAG</text>
-      <text x="260" y="159" text-anchor="middle" font-size="9" fill="#00695c">expanding bag digester</text>
+      <text x="260" y="140" text-anchor="middle" font-size="11" fill="#004d40" font-weight="700">GAS BAG</text>
+      <text x="260" y="155" text-anchor="middle" font-size="9" fill="#00695c">expanding bag digester</text>
 
       <!-- Soap trail (dots added by moveBrush — must be after bag so they render on top) -->
       <g id="at2-trail" clip-path="url(#at2-clip)" style="pointer-events:none;"></g>
 
       <!-- Gas pipe -->
-      <rect x="251" y="12" width="18" height="55" fill="#78909c" rx="3"/>
+      <rect x="251" y="12" width="18" height="96" fill="#78909c" rx="3"/>
 
       <!-- Gas valve (clickable) -->
       <g id="at2-valve" onclick="at2ValveClick(event)" style="cursor:pointer;">
@@ -111,7 +122,7 @@ Before a bag digester is filled with slurry it must be tested for leaks — even
       <text x="420" y="161" text-anchor="middle" font-size="7.5" fill="white" font-weight="bold">OUT</text>
 
       <!-- Stress mark at leak (revealed when found) -->
-      <line id="at2-crack" x1="370" y1="90" x2="382" y2="82" stroke="#ef9a9a"
+      <line id="at2-crack" x1="364" y1="129" x2="376" y2="121" stroke="#ef9a9a"
             stroke-width="3" stroke-linecap="round" opacity="0"/>
 
       <!-- Soap brush cursor -->
@@ -122,16 +133,16 @@ Before a bag digester is filled with slurry it must be tested for leaks — even
 
       <!-- Bubbles at leak -->
       <g id="at2-bubbles" opacity="0" style="pointer-events:none;">
-        <circle cx="376" cy="86" r="9" fill="rgba(255,235,238,0.75)" stroke="#e53935" stroke-width="1.5">
+        <circle cx="370" cy="125" r="9" fill="rgba(255,235,238,0.75)" stroke="#e53935" stroke-width="1.5">
           <animate attributeName="r" values="9;14;9" dur="0.7s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="391" cy="78" r="5" fill="rgba(255,235,238,0.6)" stroke="#e53935" stroke-width="1">
+        <circle cx="385" cy="117" r="5" fill="rgba(255,235,238,0.6)" stroke="#e53935" stroke-width="1">
           <animate attributeName="r" values="5;9;5" dur="0.9s" repeatCount="indefinite"/>
         </circle>
-        <circle cx="362" cy="79" r="4" fill="rgba(255,235,238,0.6)" stroke="#e53935" stroke-width="1">
+        <circle cx="356" cy="118" r="4" fill="rgba(255,235,238,0.6)" stroke="#e53935" stroke-width="1">
           <animate attributeName="r" values="4;7;4" dur="1.1s" repeatCount="indefinite"/>
         </circle>
-        <text x="376" y="69" text-anchor="middle" font-size="9" fill="#b71c1c" font-weight="700">BUBBLES!</text>
+        <text x="370" y="106" text-anchor="middle" font-size="9" fill="#b71c1c" font-weight="700">BUBBLES!</text>
       </g>
 
       <!-- Wrong-click flash -->
@@ -169,7 +180,7 @@ Before a bag digester is filled with slurry it must be tested for leaks — even
 <script>
 (function(){
   var step=1, soapOn=false;
-  var LX=376, LY=86, LR=32;
+  var LX=370, LY=125, LR=32;
   var _ltx=-999, _lty=-999;
   var svg=document.getElementById('at2-svg');
 
@@ -244,7 +255,7 @@ Before a bag digester is filled with slurry it must be tested for leaks — even
   window.at2Click=function(e){
     if(step!==3||!soapOn) return;
     var p=svgPt(e);
-    var onBag=Math.pow((p.x-260)/148,2)+Math.pow((p.y-150)/92,2)<=1&&p.y<172;
+    var onBag=Math.pow((p.x-260)/148,2)+Math.pow((p.y-165)/60,2)<=1&&p.y<172;
     if(!onBag) return;
     var d=Math.sqrt(Math.pow(p.x-LX,2)+Math.pow(p.y-LY,2));
     if(d<LR+12){
@@ -390,12 +401,28 @@ Material moves through the digester over a 40-day retention period, emerging as 
 
 ### 4. Carbon-to-Nitrogen (C/N) Ratio
 
-The ideal C/N ratio for biogas production is **20–30** (20–30 parts carbon per 1 part nitrogen).
+Producing biogas requires organic material to be fed into the digester. A wide variety of materials can be used, but to get the most gas the mix you feed in needs the right balance of two nutrients: **carbon (C)** and **nitrogen (N)**. This balance is called the **C/N ratio**.
+
+**What are C and N?**
+
+- **Carbon (C) is the microbes' energy.** The microbes in the digester "eat" carbon and turn it into methane and carbon dioxide, which together make biogas. Without enough carbon there is little to turn into gas.
+- **Nitrogen (N) is the microbes' building material.** Microbes need nitrogen (as protein) to grow and multiply. Without enough nitrogen the microbe population stays small and digestion is slow.
+
+The microbes use carbon roughly 20 to 30 times faster than nitrogen, so the ideal C/N ratio for biogas production is **20–30** (20–30 parts carbon per 1 part nitrogen).
+
+A helpful way to think about feedstocks is as **browns** and **greens**:
+
+- **Carbon-rich materials ("browns")**: straw, dry leaves, sawdust and wood have a **high** C/N ratio. They provide energy for the microbes but break down slowly.
+- **Nitrogen-rich materials ("greens")**: food scraps, grass clippings and manures such as chicken and pig droppings have a **low** C/N ratio. They provide the protein microbes need to grow and break down quickly.
+
+Mixing browns and greens lets you bring the ratio into the ideal range. Cow dung is already close to balanced on its own, which is one reason it is such a good feedstock.
+
+**What happens when the balance is wrong:**
 
 | Problem | Cause | Effect |
 |---|---|---|
-| C/N too high | Too much carbon | Very slow decomposition |
-| C/N too low | Too much nitrogen | Harms microbes, reduces gas |
+| C/N too high | Too much carbon (too many browns) | The microbes run short of nitrogen, so they grow slowly. Decomposition and gas production are very slow. |
+| C/N too low | Too much nitrogen (too many greens) | The extra nitrogen is released as ammonia, which is toxic to the microbes. Gas production drops and can stop. |
 
 #### Common Feedstocks and Their C/N Ratios
 
@@ -407,13 +434,6 @@ The ideal C/N ratio for biogas production is **20–30** (20–30 parts carbon p
 | Kitchen Food Waste | 13–16 | Good, but avoid bones or sharp objects |
 | Human Faeces | 6–10 | Usable — extend retention time to 95 days |
 | Sawdust | 200–500 | Very high carbon — must mix with nitrogen-rich material |
-
-```{figure} ../assets/image10.png
-:alt: C/N ratio infographic — feedstock comparison chart
-:width: 85%
-
-C/N ratios of common feedstocks — the ideal window of 20–30 is where cow dung sits naturally.
-```
 
 ```{raw} html
 <div style="background:#f8fffe;border:2px solid #c8e6c9;border-radius:10px;padding:1.25rem;margin:1.25rem 0;">
@@ -486,6 +506,8 @@ C/N ratios of common feedstocks — the ideal window of 20–30 is where cow dun
 
 ## Case Study: Feeding the Digester
 
+Now let's watch this case study, in which we see the process of cow dung being used to feed a biogas digester in Eswatini.
+
 <div style="position:relative;padding-bottom:56.25%;height:0;overflow:hidden;max-width:100%;margin-bottom:1rem;">
   <iframe src="https://www.youtube.com/embed/60IjQEaZsZs"
     style="position:absolute;top:0;left:0;width:100%;height:100%;"
@@ -497,7 +519,22 @@ C/N ratios of common feedstocks — the ideal window of 20–30 is where cow dun
 
 ## Common Types of Biodigester
 
-Now that you understand the principles, here are the two most common digester designs:
+Now that you understand the principles of biogas production, we can look at the different types of biogas plant, also called **biodigesters**. Every design does the same job: it keeps organic material sealed away from air so microbes can turn it into biogas, and it stores that gas until you need it. Where the designs differ is in **how they store the gas**, what they are built from, and how much they cost.
+
+The two most common designs for households and small farms are the **bag digester** and the **fixed dome digester**.
+
+**1. Bag digester (flexible or balloon type).** The whole digester is a long, sealed bag made of plastic or rubber, laid in a shallow trench. Slurry fills the lower part of the bag and biogas collects in the top, so the bag swells as gas is produced and goes down as gas is used. Bag digesters are cheap and quick to install, but the gas pressure is low because it depends on how full the bag is. You can add weight on top of the bag to raise the pressure.
+
+**2. Fixed dome digester.** An underground chamber built from brick or concrete with a rigid, dome-shaped roof. Gas collects under the dome. As gas builds up it pushes slurry out of the digester and up into an outlet (displacement) chamber. When the gas is used, the slurry flows back. This gives a higher, steadier gas pressure, and the digester can last 20 years or more. It needs skilled masons to build, costs more, and any crack in the dome lets gas leak out.
+
+```{figure} ../assets/image10.png
+:alt: Common types of biodigesters infographic comparing the bag digester and the fixed dome digester
+:width: 100%
+
+The two most common types of biodigester: the low-cost, easy-to-install bag digester and the durable, higher-pressure fixed dome digester.
+```
+
+In summary:
 
 | Feature | Bag Digester | Fixed Dome Digester |
 |---|---|---|
@@ -509,13 +546,52 @@ Now that you understand the principles, here are the two most common digester de
 
 ### The CREATIVenergie Expanding Bag Digester
 
-This course focuses on the **CREATIVenergie Expanding Bag Digester** — a design that combines the strengths of both types.
+```{raw} html
+<div style="border-radius:14px;overflow:hidden;margin:1.25rem 0 1.5rem;box-shadow:0 6px 24px rgba(0,0,0,0.18);border:2px solid #2e7d32;font-family:sans-serif;">
+  <div style="position:relative;">
+    <img src="../_static/ce-bag-digester-tanzania.jpg"
+         alt="An inflated CREATIVenergie expanding bag digester in its pit in Tanzania, with the farmer and biogas technicians standing beside it"
+         style="display:block;width:100%;height:auto;max-height:420px;object-fit:cover;object-position:center 70%;">
+    <div style="position:absolute;left:0;right:0;bottom:0;padding:2.5rem 1.25rem 1rem;
+                background:linear-gradient(to top,rgba(0,0,0,0.82),rgba(0,0,0,0));color:#fff;">
+      <div style="font-size:0.75rem;letter-spacing:0.12em;text-transform:uppercase;color:#a5d6a7;font-weight:700;">The digester you will build on this course</div>
+      <div style="font-size:clamp(1.3rem,4vw,2rem);font-weight:800;line-height:1.15;margin-top:0.2rem;">CREATIVenergie Expanding Bag Digester</div>
+      <div style="font-size:0.9rem;opacity:0.9;margin-top:0.3rem;">An installed digester in Tanzania, full of gas and ready for cooking.</div>
+    </div>
+  </div>
+  <div style="background:#1b5e20;color:#fff;padding:1rem 1.25rem;font-size:0.95rem;line-height:1.55;">
+    Low cost like a bag digester, with a protected pit and simple brick inlet and outlet that make it <strong>tough, practical and easy to look after</strong>. Built from locally available materials and refined over a decade of training courses in Kenya, the Philippines, Tanzania and beyond.
+  </div>
+  <div style="display:flex;flex-wrap:wrap;gap:1px;background:#c8e6c9;">
+    <div style="flex:1 1 150px;background:#f1f8e9;padding:0.9rem 1rem;"><div style="font-size:1.4rem;">💰</div><div style="font-weight:700;color:#1b5e20;margin-top:0.2rem;">Affordable</div><div style="font-size:0.82rem;color:#444;margin-top:0.15rem;">Much cheaper than a fixed dome.</div></div>
+    <div style="flex:1 1 150px;background:#f1f8e9;padding:0.9rem 1rem;"><div style="font-size:1.4rem;">🧱</div><div style="font-weight:700;color:#1b5e20;margin-top:0.2rem;">Local materials</div><div style="font-size:0.82rem;color:#444;margin-top:0.15rem;">Bricks, sand, cement and a tough bag.</div></div>
+    <div style="flex:1 1 150px;background:#f1f8e9;padding:0.9rem 1rem;"><div style="font-size:1.4rem;">🛠️</div><div style="font-weight:700;color:#1b5e20;margin-top:0.2rem;">Build it yourself</div><div style="font-size:0.82rem;color:#444;margin-top:0.15rem;">Simple brickwork, no domed roof to build. You'll learn how in Session 7.</div></div>
+    <div style="flex:1 1 150px;background:#f1f8e9;padding:0.9rem 1rem;"><div style="font-size:1.4rem;">🔥</div><div style="font-weight:700;color:#1b5e20;margin-top:0.2rem;">Gas + fertiliser</div><div style="font-size:0.82rem;color:#444;margin-top:0.15rem;">Clean cooking fuel and bio-slurry for your crops.</div></div>
+  </div>
+</div>
+```
 
-How it works:
-1. Organic waste (e.g. cow dung + water) enters a sealed plastic/rubber bag.
-2. Microbes break it down, producing biogas, and the bag expands.
-3. Gas is piped for cooking and other uses.
-4. After 30–40 days, fully digested material flows out as **bio-slurry** — a valuable fertiliser.
+This course focuses on the **CREATIVenergie Expanding Bag Digester**, a design that combines the strengths of both types. The flexible bag keeps it low cost and quick to build. Setting the bag in a pit with brick inlet and outlet chambers protects it and controls the slurry level, so the seal you learned about in Principle 1 is always kept.
+
+```{raw} html
+<div style="display:flex;flex-wrap:wrap;gap:1.25rem;align-items:stretch;margin:1.25rem 0;font-family:sans-serif;">
+  <figure style="flex:1 1 260px;margin:0;">
+    <img src="../_static/ce-bag-digester-layout.jpg"
+         alt="A complete expanding bag digester installation in Tanzania: brick inlet chamber in the foreground, the bag in its pit, and the outlet at the far end"
+         style="display:block;width:100%;height:100%;min-height:220px;object-fit:cover;border-radius:10px;">
+  </figure>
+  <div style="flex:1 1 260px;">
+    <div style="font-weight:800;color:#1b5e20;font-size:1.05rem;margin-bottom:0.6rem;">How it works</div>
+    <ol style="margin:0;padding:0;list-style:none;counter-reset:ce;">
+      <li style="display:flex;gap:0.7rem;margin-bottom:0.75rem;"><span style="flex:0 0 1.8rem;height:1.8rem;border-radius:50%;background:#2e7d32;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;">1</span><span><strong>Feed.</strong> Cow dung and water are mixed and poured into the <strong>inlet</strong> (front of the photo).</span></li>
+      <li style="display:flex;gap:0.7rem;margin-bottom:0.75rem;"><span style="flex:0 0 1.8rem;height:1.8rem;border-radius:50%;background:#2e7d32;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;">2</span><span><strong>Digest.</strong> Inside the sealed bag, microbes break the slurry down and produce biogas.</span></li>
+      <li style="display:flex;gap:0.7rem;margin-bottom:0.75rem;"><span style="flex:0 0 1.8rem;height:1.8rem;border-radius:50%;background:#2e7d32;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;">3</span><span><strong>Expand.</strong> The gas collects in the top of the bag, which swells as it fills.</span></li>
+      <li style="display:flex;gap:0.7rem;margin-bottom:0.75rem;"><span style="flex:0 0 1.8rem;height:1.8rem;border-radius:50%;background:#2e7d32;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;">4</span><span><strong>Cook.</strong> Gas is piped to the kitchen for cooking and other uses.</span></li>
+      <li style="display:flex;gap:0.7rem;"><span style="flex:0 0 1.8rem;height:1.8rem;border-radius:50%;background:#2e7d32;color:#fff;font-weight:800;display:flex;align-items:center;justify-content:center;">5</span><span><strong>Fertilise.</strong> After 30–40 days, fully digested material flows out of the <strong>outlet</strong> as <strong>bio-slurry</strong>, a valuable fertiliser.</span></li>
+    </ol>
+  </div>
+</div>
+```
 
 ---
 

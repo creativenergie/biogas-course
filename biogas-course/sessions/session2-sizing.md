@@ -36,12 +36,19 @@ Start with what the farmer wants to *use* the biogas for, then work backwards to
 
 ---
 
+```{figure} ../assets/gas-volume-how-it-works.png
+:alt: Gas volume — how it works, daily gas production, storage in the digester, and calculating Vg
+:width: 100%
+
+How gas volume works: daily production rate, storage in the bag, and the Vg = 0.04 × daily dung input formula.
+```
+
 ## Step 1: Assess Your Feedstock and Gas Needs
 
 Start by answering two simple questions:
 
-**1. How much waste do you produce each day?**
-(e.g. number of cows × kg of dung per day)
+**1. How much waste can you collect each day?**
+(e.g. number of cows × kg of dung per day, or buckets of dung per day. A typical 20-litre bucket of cow dung weighs approximately 20 kg.)
 
 **2. How much gas do you want to use?**
 (e.g. cooking time per day)
@@ -84,13 +91,25 @@ Compare what you *have* (available feedstock) against what you *need* (desired g
   </div>
   <div id="sd-verdict" style="padding:0.7rem 1rem;border-radius:7px;font-size:0.9rem;font-weight:600;"></div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script>
+// Course figures. They are replaced by the values in _static/digester-config.yml when it loads.
+var BGC={dung:10,gas:0.04,stove:0.5,chart:[[2,15],[4,24],[6,36],[8,48],[10,60],[15,90],[20,120]]};
+(function(){
+  if(!window.fetch||!window.jsyaml)return;
+  fetch('../_static/digester-config.yml',{cache:'no-cache'}).then(function(r){return r.ok?r.text():Promise.reject();}).then(function(t){
+    var c=jsyaml.load(t);
+    if(c.course){BGC.dung=c.course.dung_per_cow_kg||BGC.dung;BGC.gas=c.course.gas_per_kg_dung||BGC.gas;BGC.stove=c.course.stove_m3_per_hour||BGC.stove;}
+    if(c.standard_sizes)BGC.chart=c.standard_sizes.map(function(z){return [z.m3,z.dung_kg];});
+    if(window.sdCalc)sdCalc();if(window.dvCalc)dvCalc();
+  }).catch(function(){});
+})();
 function sdCalc(){
   var cows=parseInt(document.getElementById('sd-cows').value)||1;
   var cook=parseFloat(document.getElementById('sd-cook').value)||2;
-  var dungKg=cows*10;
-  var supply=Math.round(dungKg*0.04*10)/10;
-  var demand=Math.round(cook*0.5*10)/10;
+  var dungKg=cows*BGC.dung;
+  var supply=Math.round(dungKg*BGC.gas*10)/10;
+  var demand=Math.round(cook*BGC.stove*10)/10;
   document.getElementById('sd-cows-val').textContent=cows;
   document.getElementById('sd-dung-kg').textContent=dungKg;
   document.getElementById('sd-supply').textContent=supply.toFixed(1);
@@ -108,7 +127,7 @@ function sdCalc(){
       : '✅ Supply and demand are balanced — a good match.';
   } else {
     var shortfall=Math.abs(surplus);
-    var extraCows=Math.ceil(shortfall/0.4);
+    var extraCows=Math.ceil(shortfall/(BGC.dung*BGC.gas));
     el.style.cssText='padding:0.7rem 1rem;border-radius:7px;font-size:0.9rem;font-weight:600;background:#ffebee;color:#b71c1c;border:1.5px solid #ef9a9a;';
     el.innerHTML='⚠️ Demand exceeds supply by <strong>'+shortfall.toFixed(1)+'&nbsp;m³/day</strong>. Add ~<strong>'+extraCows+' more cow(s)</strong>, reduce cooking time, or consider a smaller stove.';
   }
@@ -170,13 +189,6 @@ Vg = 0.04 × 20 = 0.8 m³/day
 ```
 
 Because gas is used daily, you only need to store about **⅔ to 1 day's worth of gas production**.
-
-```{figure} ../assets/gas-volume-how-it-works.png
-:alt: Gas volume — how it works, daily gas production, storage in the digester, and calculating Vg
-:width: 100%
-
-How gas volume works: daily production rate, storage in the bag, and the Vg = 0.04 × daily dung input formula.
-```
 
 ---
 
@@ -293,7 +305,7 @@ function dvCalc(){
   var slurryKg=dung+waterKg;
   var slurryM3=slurryKg/1000;
   var Vs=slurryM3*rt;
-  var Vg=0.04*dung;
+  var Vg=BGC.gas*dung;
   var total=Vs+Vg;
   var vsPct=Math.round(Vs/total*100);
   var vgPct=100-vsPct;
@@ -323,23 +335,37 @@ function dvCalc(){
   document.getElementById('dv-divide-line').setAttribute('y2',base-slurryH);
   document.getElementById('dv-label-vg').setAttribute('y',top+gasH/2+4);
   document.getElementById('dv-label-vs').setAttribute('y',base-slurryH/2+4);
-  var size,note;
-  if(total<=2.5){size='5 m³ (Five-Cow)';note='Suitable for cooking on one stove twice daily.';}
-  else if(total<=5){size='8 m³ (Eight-Cow)';note='Suitable for cooking plus some lighting or brooding.';}
-  else{size='13 m³ (Twenty-Cow)';note='Large installation — cooking, water heating and productive use.';}
-  document.getElementById('dv-rec').innerHTML='<strong style="color:#1b5e20;font-size:1rem;">&#x2705; Recommended: '+size+' digester</strong><br><span style="color:#2e7d32;font-size:0.85rem;">'+note+'</span>';
+  // Standard plant sizes from the sizing chart below (daily dung feed each size is built for)
+  var CHART=BGC.chart,pick=null;
+  for(var c=0;c<CHART.length;c++){if(dung<=CHART[c][1]){pick=CHART[c];break;}}
+  var html='<strong style="color:#1b5e20;font-size:1rem;">The formula gives about '+total.toFixed(1)+' m³.</strong><br>';
+  if(!pick)html+='<span style="color:#e65100;font-size:0.85rem;">That is more dung than the largest standard size (20 m³ takes 120 kg a day). Use a custom design, or two digesters.</span>';
+  else html+='<span style="color:#2e7d32;font-size:0.85rem;">&#x2705; Standard plant size for '+dung+' kg of dung a day: <b>'+pick[0]+' m³</b> (built for up to '+pick[1]+' kg a day). See the sizing chart below.</span>';
+  document.getElementById('dv-rec').innerHTML=html;
 }
 dvCalc();
 </script>
 ```
 
+```{tip}
+**Design a digester for a real farm:** the [🧮 Digester Designer](../digester-designer.md) takes your animals, waste, cooking needs and climate, then suggests the plant size, the gas it will make, and the materials and labour to build it. You can share a link to any design.
+```
+
 ### Quick Reference: Common Digester Sizes
 
-| Name | Total Volume | Cows needed | Typical use |
-|---|---|---|---|
-| Five Cow | ~2 m³ | ~5 cows | Cooking twice daily on one stove |
-| Eight Cow | ~4 m³ | ~8 cows | Cooking + some lighting |
-| Twenty Cow | ~8 m³ | ~20 cows | Cooking + water heating |
+This standard sizing chart comes from CREATIVenergie's biogas plant quantities spreadsheet (Rev03, July 2024), based on cow-dung plants built by the Biogas Support Programme in Nepal. Each size assumes the dung is mixed 1:1 with water.
+
+| Plant size | Daily dung | Daily water | Cattle needed | People it cooks for | Lamps | Stoves |
+|---|---|---|---|---|---|---|
+| **2 m³** | 15 kg | 15 litres | 1–2 | 2–3 | 1 | 1 |
+| **4 m³** | 24 kg | 24 litres | 2–3 | 3–4 | 2 | 1 |
+| **6 m³** | 36 kg | 36 litres | 3–4 | 3–6 | 2 | 1 |
+| **8 m³** | 48 kg | 48 litres | 4–6 | 4–7 | 3 | 2 |
+| **10 m³** | 60 kg | 60 litres | 6–9 | 7–10 | 6 | 2 |
+| **15 m³** | 90 kg | 90 litres | 9–14 | 10–12 | 8 | 3 |
+| **20 m³** | 120 kg | 120 litres | 14+ | — | — | 4 |
+
+These standard sizes are a little bigger than the Vs + Vg formula gives with 40 days' retention. They roughly match the formula with about 60 days' retention, which leaves a margin for cooler weather and days when feeding is missed. For example, 36 kg of dung a day: Vs = 72 litres × 60 days = 4.3 m³, plus Vg = 1.4 m³, gives about 5.8 m³, so a 6 m³ plant.
 
 ```{figure} ../assets/feedstock-worksheet.jpg
 :alt: Feedstock and Biogas Needs Worksheet — daily feedstock available, current energy use, target biogas use

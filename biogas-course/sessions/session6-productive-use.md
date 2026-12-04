@@ -4,9 +4,145 @@
 
 By the end of this session, you will be able to:
 
-1. Identify surplus biogas potential in your digester and explain why many owners underutilise it.
-2. Evaluate at least three productive use applications — chicken brooding, fodder chopping, food drying — and determine which might suit your farm or community.
-3. Assess the basic economic viability of a productive use investment using real field data.
+1. Cook efficiently with biogas, using a lid, the right flame, a bean bag cooker, a pressure cooker and a biogas rice cooker, so the same gas cooks much more.
+2. Identify surplus biogas potential in your digester and explain why many owners underutilise it.
+3. Evaluate at least three productive use applications — chicken brooding, fodder chopping, food drying — and determine which might suit your farm or community.
+4. Assess the basic economic viability of a productive use investment using real field data.
+
+---
+
+```{admonition} 💡 The key message of this session
+:class: tip
+**Using biogas efficiently means you get much more out of your gas.** The same digester can cook many more meals, and still leave spare gas for lighting, brooding chicks, chopping fodder or drying crops. Start in the kitchen, then put what's left to work.
+```
+
+## 🍲 Cook Efficiently: Make Your Gas Go Further
+
+A biogas flame is not as hot as firewood or LPG, so cooking can take longer. These simple habits save a lot of gas:
+
+### 1. Put a lid on it
+
+```{figure} ../assets/cooking-lid-on.jpg
+:alt: A cooking pot with its lid on
+:width: 40%
+```
+
+**Always cook with the lid on.** It keeps in a lot of heat, and the steam helps cook the food. Without a lid, much of the heat simply escapes into the kitchen.
+
+### 2. Keep the flame under the pot
+
+```{figure} ../assets/cooking-flame-under-pot.jpg
+:alt: A pot on a biogas stove. Tick: the flame stays under the pot. Cross: the flame wraps around the sides of the pot
+:width: 65%
+
+Keep the flame under the pot (✓). If it wraps around the sides (✗), the heat escapes into the air.
+```
+
+- **Turn the gas down** until the flame just touches the bottom of the pot. A flame licking up the sides is wasted gas.
+- **Use the right size pot** for the burner and for the amount of food. A pot that's too big wastes energy heating empty space; one that's too small lets the flame spill round the sides.
+- **Once it boils, turn it down** to a gentle simmer. Boiling harder doesn't cook food faster.
+
+### 3. Prepare before you light the stove
+
+```{figure} ../assets/cooking-soak-beans.jpg
+:alt: Beans soaking in a bowl of water
+:width: 30%
+
+Soak beans and other dried foods before cooking.
+```
+
+- **Do all the chopping and preparation first**, and chop vegetables and meat small: small pieces cook faster.
+- **Soak beans and dried foods** overnight before cooking.
+- **Use only the water you need.** It takes a lot of energy to boil water, so extra water means extra gas.
+- **Use heavy-bottomed pans.** They hold the heat, so you can take the food off before it's done and let it finish cooking in the pan.
+- **Turn off early:** cook until nearly done, then take the pan off the heat and let it finish with the lid on.
+
+```{figure} ../assets/cooking-simmer-then-rest.jpg
+:alt: Simmer the pot on the stove, then take it off the hob and leave it to finish cooking in the pan
+:width: 55%
+
+Simmer, then take the pot off the hob and leave it to finish cooking in the pan.
+```
+
+### 4. Use a bean bag cooker
+
+A **bean bag cooker** is a thick, insulated bag padded with small beads or fibres. Bring the food to the boil on the stove, then put the hot pot inside and close the bag. The heat stays in, and the food carries on cooking for hours **without using any gas at all**.
+
+```{figure} ../assets/cooking-bean-bag-cooker-steps.jpg
+:alt: How to use a bean bag cooker. Add a protective layer such as newspaper to the bottom. Take the pot off the hob and put it into the bean bag cooker. Leave it for the time the dish needs. Enjoy!
+:width: 80%
+
+How to use a bean bag cooker: protect the bottom, boil the food on the stove, then move the pot into the bag and leave it to cook.
+```
+
+| Food | Time on the stove | Then time in the bean bag cooker |
+|---|---|---|
+| Meat | 20 minutes | 5 hours |
+| Chicken | 15 minutes | 3 hours |
+| Vegetables | 5 minutes | 1 hour |
+| Rice | 2 minutes | 1 hour |
+
+Food in a bean bag cooker takes longer, so start earlier: for example, start the evening meal at lunchtime. Keep the lid on the pot and the bag closed until the time is up.
+
+```{note}
+**Coming soon: CREATIVenergie's bean bag cooker course.** Learn how to make your own bean bag cooker at home.
+```
+
+### 5. Cook beans in a stovetop pressure cooker
+
+```{figure} ../assets/cooking-pressure-cooker.svg
+:alt: A stovetop pressure cooker on a biogas stove, with steam coming from the weight valve
+:width: 45%
+```
+
+Beans can take **2½–3 hours** on a biogas stove. A **pressure cooker** traps the steam, so the water inside gets hotter than normal boiling and food cooks much faster, using far less gas. Soaked beans often cook in well under an hour.
+
+- **Soak the beans first**: together with a pressure cooker, this saves the most gas of all.
+- **Don't overfill it:** fill it no more than half full for beans, because they froth up.
+- **Check the rubber seal and the valve are clean** before each use.
+- **Turn the flame down low** once it reaches pressure (when the weight valve starts to hiss or rock).
+- **Let the pressure drop before opening.** Never force the lid open.
+
+You can also combine methods: bring beans up to pressure, then finish them in the bean bag cooker.
+
+### 6. Try a biogas rice cooker (an "efficient cooker")
+
+```{figure} ../assets/cooking-biogas-rice-cooker-tanzania.jpg
+:alt: Two women cooking outdoors with a biogas rice cooker on a wooden table during field trials in Tanzania
+:width: 70%
+
+Cooking with a biogas rice cooker during CREATIVenergie's field trials in Tanzania.
+```
+
+A biogas rice cooker is an enclosed pot that sits on its own small, steady burner, so very little heat escapes. In CREATIVenergie's portable biogas project, funded by the MECS programme, our partners ECHO East Africa tested one in Tanzania:
+
+- **It used about half the gas.** Cooking 1 kg of rice in about 2 litres of water took roughly **250 litres (0.25 m³) of biogas**: about half as much as on an ordinary ring burner.
+- **It cooks more than rice.** The team started calling them "efficient cookers" for this reason. Families found them easy to light, and quick to boil water and milk for tea.
+- **It is slower, and cooks one pot at a time.** Many cooks preferred the ring burner's big, fast flame, and found the rice cooker better suited to smaller families than large ones. It isn't suitable for dishes like whole maize.
+- **Look for one with its own gas control valve.** Some models had no valve, so the flame was hard to adjust.
+
+Rice cookers are not yet common in East Africa, but for everyday rice, tea and simple dishes they can stretch your biogas much further.
+
+### Typical cooking times on biogas
+
+Cooking with biogas is different, so you'll need to learn how long your dishes take and plan ahead. These typical times will help you get started:
+
+| Dish | Typical time on biogas |
+|---|---|
+| Tea | 30 minutes |
+| Rice | 30–40 minutes |
+| Porridge | 60 minutes |
+| Stiff porridge (ugali) with vegetables | 90 minutes |
+| Boiled fresh maize | 120 minutes |
+| Ndizi nyama (banana and beef) | 120–150 minutes |
+| Beans | 150–180 minutes |
+| Makande (beans and maize) | 180–240 minutes |
+
+The long dishes, like beans and makande, are where a lid, soaking, a pressure cooker and a bean bag cooker save the most gas. For rice, a biogas rice cooker can halve the gas you use.
+
+```{tip}
+**Feed your digester the cooking water.** Leftover water from boiling beans or rice is full of food for the microbes. Let it cool, then add it to the digester instead of throwing it away.
+```
 
 ---
 
@@ -27,6 +163,10 @@ Most biogas owners use their gas for **3–5 hours of cooking per day** — then
 | 💧 Fertiliser-first mindset | Biogas seen as a by-product of slurry production, not a primary resource |
 | ❓ Don't know what else to do | Many owners unaware of productive use options |
 
+```{tip}
+**Share your spare gas.** Spare biogas can also be filled into a bag or a biogas backpack and sold to neighbours who don't have a digester. See [📚 Going Further: Portable Biogas](../going-further.md).
+```
+
 ---
 
 ## Case Study 1: Chicken Brooding
@@ -42,14 +182,20 @@ Most biogas owners use their gas for **3–5 hours of cooking per day** — then
     allowfullscreen></iframe>
 </div>
 
-**The intervention:** A biogas-powered brooder installed for **UGX 806,500 (~$220 USD)**, consuming 0.3 m³/hour.
+```{raw} html
+<div style="font-size:0.8rem;color:#5d4037;background:#fff8e1;border-left:4px solid #ffb300;border-radius:6px;padding:0.5rem 0.8rem;margin:0.8rem 0;">
+💱 <b>About these costs:</b> they are indicative, based on work carried out in 2025. Prices change over time, for example with inflation and exchange rates, so check current local prices before making decisions. US dollar amounts are based on an exchange rate of about <b>4,300 Ugandan shillings (UGX) to $1 in December 2026</b>.
+</div>
+```
+
+**The intervention:** A biogas-powered brooder installed for **$190 (UGX 806,500)**, consuming 0.3 m³/hour.
 
 | Economic Result | Value |
 |---|---|
-| Installation cost | UGX 806,500 (~$220 USD) |
-| Briquettes available for sale (year 1) | UGX 1,200,000 |
-| New income: brooding services to neighbours | UGX 2,000,000/yr |
-| **Total first-year benefit** | **UGX 3,200,000** |
+| Installation cost | $190 (UGX 806,500) |
+| Briquettes available for sale (year 1) | $280 (UGX 1,200,000) |
+| New income: brooding services to neighbours | $470 a year (UGX 2,000,000) |
+| **Total first-year benefit** | **$740 (UGX 3,200,000)** |
 | **Payback period** | **~4 months** |
 | **5-year ROI** | **1,729%** |
 
@@ -119,11 +265,11 @@ Other high-potential drying applications: fish (near lakeshores), medicinal herb
 
 | | |
 |---|---|
-| Total investment (dryer + pipeline) | ~$800–1,100 USD |
-| Service fee model | UGX 500–1,000 per kg dried |
-| Per batch (30 kg) | UGX 15,000–30,000 |
-| Weekly capacity (3–4 batches) | UGX 45,000–120,000/week |
-| Annual revenue potential | UGX 2–6 million (depends on volume) |
+| Total investment (dryer + pipeline) | ~$800–1,100 |
+| Service fee model | $0.12–0.23 per kg dried (UGX 500–1,000) |
+| Per batch (30 kg) | $3.50–7 (UGX 15,000–30,000) |
+| Weekly capacity (3–4 batches) | $10–28 a week (UGX 45,000–120,000) |
+| Annual revenue potential | $470–1,400 a year (UGX 2–6 million; depends on volume) |
 | Premium from quality (high-value crops) | +20–40% on coffee, spices |
 | Payback period | 1–3 years depending on volume and pricing |
 
@@ -139,9 +285,9 @@ Other high-potential drying applications: fish (near lakeshores), medicinal herb
 
 | Application | Typical cost | Payback | Best suited for |
 |---|---|---|---|
-| 🐔 Chicken brooding | ~$220 USD | ~4 months | Any poultry farm with digester |
+| 🐔 Chicken brooding | ~$190 | ~4 months | Any poultry farm with digester |
 | 🌿 Fodder chopping | Low (carburettor swap) | Short | Farms with livestock & fodder need |
-| ☀️ Food drying | $800–1,100 USD | 1–3 years | Cooperatives, schools, large farms |
+| ☀️ Food drying | $800–1,100 | 1–3 years | Cooperatives, schools, large farms |
 | 💡 Lighting | Low | Very short | Any household or small enterprise |
 
 **The key questions to ask yourself:**
@@ -188,7 +334,7 @@ function puCalc(){
       income=document.getElementById('pu-income').checked;
   var el=document.getElementById('pu-result');
   var recs=[];
-  if(poultry) recs.push('<strong>🐔 Chicken Brooding (~$220, payback ~4 months)</strong> — Fastest return of any productive use. Convert your brooding cost centre into a service you offer to neighbours.');
+  if(poultry) recs.push('<strong>🐔 Chicken Brooding (~$190, payback ~4 months)</strong> — Fastest return of any productive use. Convert your brooding cost centre into a service you offer to neighbours.');
   if(livestock) recs.push('<strong>🌿 Fodder Chopping (low cost, short payback)</strong> — Replace petrol/diesel with biogas to power your chopper. Creates a closed farm energy loop at minimal cost.');
   if(crops||coop) recs.push('<strong>☀️ Solar-Biogas Food Dryer ($800–1,100, 1–3 yr payback)</strong> — Highest revenue potential. Dry coffee, maize, or vegetables in 24–36 hrs instead of 3–5 days. Best as a shared cooperative investment.');
   if(surplus&&income&&!poultry&&!livestock&&!crops) recs.push('<strong>💡 Lighting</strong> — Low cost, very short payback. Evening lighting extends working and study hours and is a visible sign that the system is producing.');
@@ -264,8 +410,8 @@ The question is not whether productive use works. The question is: **which appli
   </div>
 
   <div class="quiz-question" data-question="s6q2" data-type="number"
-       data-answer="220" data-tolerance="10"
-       data-hint="The brooder at My Passion Farm cost approximately $220 USD and paid back in ~4 months.">
+       data-answer="190" data-tolerance="10"
+       data-hint="The brooder at My Passion Farm cost approximately $190 (UGX 806,500) and paid back in ~4 months.">
     <p><strong><span class="q-type-badge num">Number</span> Q2. Approximately how much did the biogas brooder installation cost at My Passion Farm (in USD)?</strong></p>
     <input type="number" data-number="s6q2" placeholder="Enter USD" min="1" max="10000">
     <p class="quiz-input-hint">Round to the nearest $10.</p>
@@ -302,7 +448,7 @@ The question is not whether productive use works. The question is: **which appli
     <p><strong><span class="q-type-badge mc">MC</span> Q6. Among the productive uses listed in the table, which has the shortest payback period?</strong></p>
     <label><input type="radio" name="s6q6" value="a"> Food drying (biogas only, $800–1,100)</label>
     <label><input type="radio" name="s6q6" value="b"> Solar-biogas hybrid drying</label>
-    <label><input type="radio" name="s6q6" value="c"> Chicken brooding (~$220, ~4 months)</label>
+    <label><input type="radio" name="s6q6" value="c"> Chicken brooding (~$190, ~4 months)</label>
     <label><input type="radio" name="s6q6" value="d"> Fodder chopping (carburettor swap)</label>
     <p class="feedback" id="s6q6-feedback"></p>
   </div>
