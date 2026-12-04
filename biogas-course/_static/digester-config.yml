@@ -4,19 +4,17 @@
 #  Edit the numbers here and the course pages pick them up the next time
 #  they load (after the site rebuilds). Keep the layout: two spaces per level.
 #
-#  Figures come from CREATIVenergie's "Biogas Plant Quantities with custom
-#  size" spreadsheet (Rev03, 30 July 2024), which is based on BSP Nepal's
-#  "Biogas: A Renewable Source of Energy in Nepal", unless marked otherwise.
-#
-#  The materials and labour for each plant size are in a separate, generated
-#  file: digester-build-quantities.yml (see scripts/digester_build_quantities.py).
+#  The feeds and appliances come from BSP Nepal's "Biogas: A Renewable Source
+#  of Energy in Nepal" (via CREATIVenergie's plant spreadsheets). The bag
+#  design and prices come from CREATIVenergie's "Biogas Plant Quantities
+#  Plastic Bag Expansion Displacement" spreadsheet (Rev12, October 2024).
 # ═══════════════════════════════════════════════════════════════════════════
 
 # ── Course figures (used by the Session 2 calculator) ──────────────────────
 course:
-  dung_per_cow_kg: 10        # kg of dung per cow per day
+  dung_per_cow_kg: 6         # kg of dung COLLECTED per cow per day (10 kg × 16 h ÷ 24 × 90%; see dung_collection)
   gas_per_kg_dung: 0.04      # m³ of biogas per kg of cow dung
-  stove_m3_per_hour: 0.5     # m³ of biogas a stove burns per hour
+  stove_m3_per_hour: 0.33    # m³ of biogas a small (2″) stove burns per hour (plant spreadsheet)
   bucket_litres: 20          # a typical bucket; 20 litres of dung ≈ 20 kg
 
 # ── Climate ────────────────────────────────────────────────────────────────
@@ -127,66 +125,86 @@ appliances:
     name: Generator (1 kW)
     m3_per_hour: 0.56
 
-# ── Standard plant sizes (fixed dome, cow dung) ────────────────────────────
-# dung_kg: the daily dung each size is built for (mixed 1:1 with water).
-standard_sizes:
-  - {m3: 2,  dung_kg: 15,  cattle: "1–2",  people: "2–3",   lamps: 1, stoves: 1}
-  - {m3: 4,  dung_kg: 24,  cattle: "2–3",  people: "3–4",   lamps: 2, stoves: 1}
-  - {m3: 6,  dung_kg: 36,  cattle: "3–4",  people: "3–6",   lamps: 2, stoves: 1}
-  - {m3: 8,  dung_kg: 48,  cattle: "4–6",  people: "4–7",   lamps: 3, stoves: 2}
-  - {m3: 10, dung_kg: 60,  cattle: "6–9",  people: "7–10",  lamps: 6, stoves: 2}
-  - {m3: 15, dung_kg: 90,  cattle: "9–14", people: "10–12", lamps: 8, stoves: 3}
-  - {m3: 20, dung_kg: 120, cattle: "14+",  people: "",      lamps: "", stoves: 4}
+# ══════════════════════════════════════════════════════════════════════════
+#  The Expanding Bag Digester (the design the course teaches)
+#  From CREATIVenergie's "Biogas Plant Quantities Plastic Bag Expansion
+#  Displacement" spreadsheet (Vutsela, Rev12, 10 October 2024).
+# ══════════════════════════════════════════════════════════════════════════
 
-# A design bigger than the largest standard size is shown as a custom size.
-custom_design:
-  depth_to_diameter: 2.5     # D:H ratio, usually 2–2.5
+# ── Dung you can collect (the designer's ⚙️ Settings tab) ─────────────────
+# A cow makes about 10 kg of dung a day, but you can only collect it while the
+# cows are in the kraal or shed, and you won't collect every last bit.
+# 10 kg × 16 hours ÷ 24 × 90% = 6 kg per cow per day, the spreadsheet's figure.
+dung_collection:
+  dung_per_cow_kg: 10        # kg a cow makes in a whole day
+  hours_penned: 16           # hours a day the cows are where you can collect their dung
+  share_collected: 90        # % of that dung you actually collect
 
-# ── Prices by country ──────────────────────────────────────────────────────
-# price: the cost of ONE pack of the item, in the local currency.
-# pack: how much of the item comes in one pack (for example sand by the 5 m³
-#       load, rebar in 12 ft = 1.83 m bars). The designer buys whole packs.
-# Leave an item out (or set price: 0) if you don't know its price: the
-# designer shows "price not set" for it.
-# Labour is priced per day. per_gbp: local currency per £1, to show a £ total.
-# The prices below are from 2011: please update them!
-countries:
-  - id: kenya
-    name: Kenya
-    currency: KSh
-    prices_from: 2011
-    per_gbp: 135
-    labour_per_day: {skilled: 500, labourer: 250}
-    materials:
-      Brick:              {price: 6,    pack: 1}
-      Cement:             {price: 850,  pack: 1}
-      Sand:               {price: 600,  pack: 1}
-      Gravel:             {price: 600,  pack: 1}
-      8mm rebar:          {price: 390,  pack: 1}
-      100mm Inlet pipe:   {price: 1500, pack: 6}
+bag_design:
+  water_per_kg_feed: 1.0     # litres of water per kg of feed: 1:1, so 6 kg of dung makes 12 kg of slurry (the spreadsheet uses 0.66)
+  gas_stored_share: 0.66     # share of a day's gas the bag must hold
+  # Gas held for a meal: Vsd = G × (gas_stored_share − longest_use_hours ÷ 24)
+  longest_use_hours: 8.484848485  # 2.8 m³ ÷ 0.33 m³/h (one small stove), from the spreadsheet
+  roll_width_m: 7            # width of the pond liner roll; the bag sheet must fit across it
+  sheet_overlap_m: 0.1       # overlap each side when the sheet is glued into a tube
+  bag_end_m: 0.5             # bag strapped round each chamber
+  bag_pull_m: 0.4            # bag pulled out of each chamber
+  outlet_below_top_m: 0.05   # the outlet top sits this far below the top of the bag
+  inlet_above_outlet_m: 0.15
+  diameters_m: [1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.1, 2.16]   # bag sizes to choose from (no bags under 1.2 m)
+  max_length_to_diameter: 1.7   # the designer picks the smallest bag no longer than this
+  brick: {width: 0.09, length: 0.39, height: 0.19, joint: 0.01, wastage: 0.05}
+  manhole: {size: 0.47, depth: 0.36, lid_depth: 0.065}   # water drain manhole
+  slab_depth_m: 0.05         # concrete under each chamber and the manhole
+  pipe_to_house_m: 10        # default distance from the digester to the kitchen
+  pipe_in_house_m: 3
 
-  - id: ghana
-    name: Ghana
-    currency: GH₵
-    prices_from: October 2011
-    per_gbp: 2.42
-    labour_per_day: {skilled: 20, labourer: 8}
-    materials:
-      Brick:                     {price: 0.4, pack: 1}
-      Cement:                    {price: 14.5, pack: 1}
-      Sand:                      {price: 70,  pack: 5}
-      Gravel:                    {price: 90,  pack: 5}
-      Acrylic paint:             {price: 3.5, pack: 10}
-      8mm rebar:                 {price: 3,   pack: 1.829}
-      0.5” GI pipe:              {price: 15,  pack: 6.098}
-      0.25” GI pipe:             {price: 15,  pack: 6.098}
-      reducing bend 0.5”-0.25”:  {price: 4,   pack: 1}
-      0.25” Main Gas valve:      {price: 6,   pack: 1}
-      0.25” tee:                 {price: 3,   pack: 1}
-      0.25” nipple:              {price: 2,   pack: 1}
-      0.25” 90º bends:           {price: 2,   pack: 1}
-      Lamps:                     {price: 45,  pack: 1}
-      Stoves:                    {price: 45,  pack: 1}
-      Rubber hose:               {price: 10,  pack: 1.829}
-      Teflon tape:               {price: 1,   pack: 1.829}
-      100mm Inlet pipe:          {price: 7,   pack: 3.049}
+# ── Prices ─────────────────────────────────────────────────────────────────
+# The designer's 💲 Prices tab starts from this list. People can enter prices
+# for their own area and save them to CREATIVenergie's Google Sheet; once
+# CREATIVenergie approves a price list there, everyone can choose it.
+# price: in the local currency, for one "unit". per_usd: local currency to $1.
+# qty: how many the design needs (fittings); other amounts come from the design.
+bag_prices:
+  name: Eswatini / South Africa (CREATIVenergie)
+  currency: R
+  currency_name: Rand / lilangeni
+  per_usd: 18                # CHECK: update to the current exchange rate
+  prices_from: October 2024
+  gas_pipe_runs: 2           # the spreadsheet buys the pipe run twice over
+  labour_days: {mason: 4, labourer: 6}
+  items:
+    - {id: sheet,     group: Bag,       name: "1 mm HDPE pond liner",            unit: "m²",   price: 54.81}
+    - {id: brick,     group: Chambers,  name: "Brick",                           unit: "each", price: 10}
+    - {id: cement,    group: Chambers,  name: "Cement, 50 kg bag",               unit: "bag",  price: 111}
+    - {id: sand,      group: Chambers,  name: "Sand",                            unit: "kg",   price: 0.30}
+    - {id: aggregate, group: Chambers,  name: "Aggregate (stone)",               unit: "kg",   price: 1.00}
+    - {id: timber,    group: Chambers,  name: "Timber 38 × 38 mm (lid frames)",  unit: "m",    price: 8.9015}   # R58.75 per 6.6 m length
+    - {id: brickforce, group: Chambers, name: "Brickforce",          qty: 2,     unit: "each", price: 23}
+    - {id: rebar,     group: Chambers,  name: "Rebar for lintel",    qty: 2,     unit: "each", price: 16}
+    - {id: pipe,      group: Pipework,  name: "25 mm HDPE gas pipe",             unit: "m",    price: 8.80}
+    - {id: elbow,     group: Pipework,  name: "25 mm 90° elbow (compression)", qty: 3, unit: "each", price: 51.99}
+    - {id: tank,      group: Pipework,  name: "25 mm tank connector",          qty: 3, unit: "each", price: 32.50}
+    - {id: gasvalve,  group: Pipework,  name: "1″ main gas valve",             qty: 1, unit: "each", price: 27.99}
+    - {id: drainvalve, group: Pipework, name: "1″ water drain valve",          qty: 1, unit: "each", price: 27.99}
+    - {id: tee,       group: Pipework,  name: "25 mm tee (compression)",       qty: 1, unit: "each", price: 49.99}
+    - {id: male,      group: Pipework,  name: "25 mm × 1″ male adapter",       qty: 4, unit: "each", price: 27.99}
+    - {id: female,    group: Pipework,  name: "25 mm × 1″ female adapter",     qty: 3, unit: "each", price: 27.99}
+    - {id: female34,  group: Pipework,  name: "25 mm × ¾″ female adapter",     qty: 1, unit: "each", price: 27.99}
+    - {id: hosetail,  group: Pipework,  name: "½″ female × 8 mm hose tail",    qty: 1, unit: "each", price: 95}
+    - {id: hose,      group: Pipework,  name: "Rubber gas hose",               qty: 2, unit: "m",    price: 35}
+    - {id: pvccement, group: Pipework,  name: "PVC cement and brush",          qty: 1, unit: "each", price: 22.98}
+    - {id: tape,      group: Pipework,  name: "Thread tape",                   qty: 1, unit: "roll", price: 27.30}
+    - {id: p110,      group: Pipework,  name: "110 mm pipe (drain)",           qty: 1, unit: "m",    price: 43.3317}   # R259.99 per 6 m
+    - {id: p110end,   group: Pipework,  name: "110 mm stop end",               qty: 1, unit: "each", price: 40}
+    - {id: p110cap,   group: Pipework,  name: "110 mm screw access cap",       qty: 1, unit: "each", price: 60}
+    - {id: steelwool, group: Pipework,  name: "Steel wool (gas cleaning)",     qty: 4, unit: "each", price: 21.99}
+    - {id: holder40,  group: Pipework,  name: "Pipe holder, 40 mm",            qty: 1, unit: "each", price: 28}
+    - {id: holder110, group: Pipework,  name: "Pipe holder, 110 mm",           qty: 2, unit: "each", price: 28}
+    - {id: screws,    group: Pipework,  name: "Plugs and screws",              qty: 1, unit: "set",  price: 12.499}
+    - {id: cable,     group: Pipework,  name: "Cable holders",                 qty: 5, unit: "each", price: 1}
+    - {id: ironsheet, group: Cover,     name: "Iron roof sheet, 6 × 0.7 m",    unit: "each", price: 300}
+    - {id: ridge,     group: Cover,     name: "Iron ridge, 2 m",               unit: "each", price: 0}
+    - {id: mason,     group: Labour,    name: "Mason",                         unit: "day",  price: 150}
+    - {id: labourer,  group: Labour,    name: "Labourer",                      unit: "day",  price: 150}
+    - {id: stove,     group: Extra,     name: "Gas stove (not in the total)",  unit: "each", price: 805}

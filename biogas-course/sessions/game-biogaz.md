@@ -167,9 +167,9 @@ You are **Bio-Gaz**, a biogas technician with **$150 cash** and a **$300 loan fu
 // ════════════════════════ CONSTANTS — edit here to tune the game ══════════════
 var C = {
   // Physics (from course manual — Session 2)
-  DUNG_PER_COW_KG:      10,    // kg dung produced per cow per day
+  DUNG_PER_COW_KG:      6,     // kg dung COLLECTED per cow per day: 10 kg made × 16 h penned ÷ 24 × 90% collected (plant spreadsheet)
   GAS_PER_KG:           0.04,  // m³ biogas per kg dung input (manual: 0.04 m³/kg)
-  STOVE_M3_PER_HR:      0.5,   // m³/hour stove consumption
+  STOVE_M3_PER_HR:      0.33,  // m³/hour, a small (2″) biogas stove (plant spreadsheet)
   CO2_PER_M3:           2.5,   // kg CO₂ saved per m³ biogas used (vs firewood/charcoal)
   // Feeding consistency: % of ideal daily dung actually fed each day
   FEED_TRAINED_MIN:     90,    // trained households are consistent
@@ -263,31 +263,31 @@ var PORTRAITS={
 var VILLAGES=[
   {name:'Village 1 — Mwanzo',unlockTarget:{installed:3,sat:70},
    hh:[
-    {id:'amara', name:'Mama Amara',  emoji:'👩‍🌾',x:65, y:58, cows:3,cook:0.9,budget:320,
+    {id:'amara', name:'Mama Amara',  emoji:'👩‍🌾',x:65, y:58, cows:3,cook:0.54,budget:320,
      payPref:'cash',
      greeting:'Bio-Gaz! Welcome. I\'ve been hoping someone like you would come.',
      cookingText:'We cook three meals a day for five people. I spend two hours collecting firewood every morning and the smoke makes the youngest cough every night. It\'s exhausting.',
      satHigh:'The biogas is wonderful. We cook any time we want, no smoke, no firewood. The children are healthier.',
      satLow:'Things haven\'t been going well with the system. I\'m worried about it.'},
-    {id:'kofi',  name:'Teacher Kofi',emoji:'📚',  x:285,y:58, cows:2,cook:2.0,budget:530,
+    {id:'kofi',  name:'Teacher Kofi',emoji:'📚',  x:285,y:58, cows:2,cook:1.2,budget:530,
      payPref:'loan',
      greeting:'Ah, the biogas technician! Please come in. The school kitchen is desperate for a better solution.',
      cookingText:'We feed 40 children every school day. Charcoal costs $40 a month — that\'s money that should go to books. And I worry about the children breathing the smoke.',
      satHigh:'The school kitchen runs on biogas now. Parents are impressed. It\'s become a teaching example for the science lessons.',
      satLow:'The kitchen has had problems. Teachers are complaining. I need this fixed.'},
-    {id:'diallo',name:'Farmer Diallo',emoji:'🌾', x:65, y:198,cows:8,cook:2.0,budget:860,
+    {id:'diallo',name:'Farmer Diallo',emoji:'🌾', x:65, y:198,cows:8,cook:1.2,budget:860,
      payPref:'cash',
      greeting:'Welcome! Eight cows and I still burn wood for cooking — that makes no sense. Tell me about biogas.',
      cookingText:'I cook large meals — workers eat here too. And in dry season I struggle to water my crops. I\'ve heard biogas can run a pump. Is that true?',
      satHigh:'Excellent! The cooking gas is consistent and I\'m using the surplus to run my irrigation pump. My yields are up 20% this season.',
      satLow:'Something\'s wrong. The gas keeps dropping and I can\'t rely on it for the pump.'},
-    {id:'zara',  name:'Market Zara', emoji:'🛒',  x:285,y:198,cows:1,cook:0.5,budget:310,
+    {id:'zara',  name:'Market Zara', emoji:'🛒',  x:285,y:198,cows:1,cook:0.3,budget:310,
      payPref:'payg',
      greeting:'Biogas? Yes! Come in. I cook all day at my stall and the charcoal costs are ruining my profit.',
      cookingText:'I start cooking at 6am and finish at 6pm. Charcoal takes 30% of my profits. And customers complain about the smoke near the food. I only have one cow though — is that enough?',
      satHigh:'My customers love the clean cooking. No smoke smell on the food. And I save money every week!',
      satLow:'The gas isn\'t reliable. I\'ve had to go back to charcoal some days and customers notice.'},
-    {id:'chief', name:'Chief Nzinga',emoji:'👴',  x:175,y:122,cows:5,cook:1.4,budget:540,
+    {id:'chief', name:'Chief Nzinga',emoji:'👴',  x:175,y:122,cows:5,cook:0.84,budget:540,
      payPref:'cash',
      greeting:'Bio-Gaz. I have been expecting you. As village chief, I must be first to adopt clean energy.',
      cookingText:'Twelve people in my household. Five cows. I want to demonstrate to the whole village what is possible — they will follow my example. What do you recommend?',
@@ -296,31 +296,31 @@ var VILLAGES=[
   ]},
   {name:'Village 2 — Kati',unlockTarget:{installed:4,sat:75},
    hh:[
-    {id:'grace',  name:'Grace',     emoji:'👩‍🍳',x:65, y:58, cows:4,cook:1.3,budget:400,
+    {id:'grace',  name:'Grace',     emoji:'👩‍🍳',x:65, y:58, cows:4,cook:0.78,budget:400,
      payPref:'payg',
      greeting:'Welcome! I run a small restaurant here. Reliable gas is everything to my business.',
      cookingText:'I serve customers all day. If gas stops, I lose business. Four cows — please tell me exactly how much gas I would get and whether it is reliable.',
      satHigh:'The restaurant has not had a single gas outage since the digester was installed. Revenue is up 15%.',
      satLow:'The gas has been unreliable. I\'ve had to turn customers away twice this week.'},
-    {id:'peter',  name:'Peter',     emoji:'👨‍🔬',x:285,y:58, cows:2,cook:1.0,budget:350,
+    {id:'peter',  name:'Peter',     emoji:'👨‍🔬',x:285,y:58, cows:2,cook:0.6,budget:350,
      payPref:'loan',
      greeting:'Excellent timing! I\'ve been researching biogas. Ask me anything — I may know more than you expect!',
      cookingText:'Small family, just two of us. Two cows. I want to understand the process properly before I commit. How does the retention time affect gas yield at my temperature?',
      satHigh:'I\'ve been monitoring the gas production daily. The data matches your predictions exactly. Fascinating system.',
      satLow:'Production has been lower than your estimates. I have data. Would you like to review it?'},
-    {id:'fatima', name:'Fatima',    emoji:'👩',   x:65, y:198,cows:6,cook:2.5,budget:720,
+    {id:'fatima', name:'Fatima',    emoji:'👩',   x:65, y:198,cows:6,cook:1.5,budget:720,
      payPref:'cash',
      greeting:'Please sit. Six cows and a large family — we spend more on LPG than on food some months.',
      cookingText:'We have twelve family members living here. We cook three times a day plus preserve food. LPG cylinders cost so much and run out at the worst times. Can biogas fully replace them?',
      satHigh:'No more LPG deliveries. We cook freely. I cannot believe we waited so long for this.',
      satLow:'The gas sometimes runs out before cooking is done. We still need to buy LPG. I\'m disappointed.'},
-    {id:'jacob',  name:'Jacob',     emoji:'👨‍🌾',x:285,y:198,cows:3,cook:0.7,budget:380,
+    {id:'jacob',  name:'Jacob',     emoji:'👨‍🌾',x:285,y:198,cows:3,cook:0.42,budget:380,
      payPref:'loan',
      greeting:'I\'ve seen what biogas did for Mama Amara in the next village. I want the same.',
      cookingText:'Three cows, careful family. My wife says we should also think about a small generator for evenings — is excess gas enough for that?',
      satHigh:'Cooking is sorted and we\'re using the surplus to charge phone batteries for neighbours. Small income but it adds up.',
      satLow:'We\'re not getting enough gas for reliable cooking. Something needs to be checked.'},
-    {id:'nurse',  name:'Nurse Anna',emoji:'👩‍⚕️',x:175,y:122,cows:4,cook:2.0,budget:600,
+    {id:'nurse',  name:'Nurse Anna',emoji:'👩‍⚕️',x:175,y:122,cows:4,cook:1.2,budget:600,
      payPref:'cash',
      greeting:'Thank you for coming. The clinic needs reliable heat for sterilising equipment. Safety is paramount here.',
      cookingText:'We sterilise instruments twice daily. We also cook for in-patients. Four cows. I need to know: is biogas safe enough for a medical setting? What about the H₂S?',
@@ -329,31 +329,31 @@ var VILLAGES=[
   ]},
   {name:'Village 3 — Mwisho',unlockTarget:null,
    hh:[
-    {id:'ben',    name:'Ben',       emoji:'👨‍💼',x:65, y:58, cows:7,cook:2.0,budget:900,
+    {id:'ben',    name:'Ben',       emoji:'👨‍💼',x:65, y:58, cows:15,cook:1.2,budget:900,
      payPref:'cash',
      greeting:'Bio-Gaz! I run a crop processing business. Energy costs are killing my margins.',
-     cookingText:'Seven cows, big operation. I want gas to dry crops AND run the kitchen. Can one digester do both, or do I need two? I want to maximise the return on investment.',
+     cookingText:'Fifteen cows, big operation. I want gas to dry crops AND run the kitchen. Can one digester do both, or do I need two? I want to maximise the return on investment.',
      satHigh:'Both the drying unit and kitchen run on biogas. I\'ve calculated the ROI — system pays back in 14 months.',
      satLow:'The system isn\'t producing enough for both uses. I need a serious conversation about what was promised.'},
-    {id:'charity',name:'Charity',  emoji:'👩‍🏫',x:285,y:58, cows:3,cook:1.5,budget:440,
+    {id:'charity',name:'Charity',  emoji:'👩‍🏫',x:285,y:58, cows:3,cook:0.9,budget:440,
      payPref:'loan',
      greeting:'Welcome! I\'m the school headteacher. I want a showcase digester the students can study.',
      cookingText:'Three cows and a school kitchen for sixty children. But the educational value is just as important to me as the gas. I want students to measure inputs, record gas production, everything.',
      satHigh:'Students take daily readings and have won the district science fair with their biogas project. The community is so proud.',
      satLow:'The system has had issues that I can\'t explain to the students. They notice when things go wrong.'},
-    {id:'moses',  name:'Moses',    emoji:'👨',   x:65, y:198,cows:2,cook:1.0,budget:300,
+    {id:'moses',  name:'Moses',    emoji:'👨',   x:65, y:198,cows:2,cook:0.6,budget:300,
      payPref:'payg',
      greeting:'I am the first in my area to want biogas. My neighbours are watching. Please, be honest with me.',
      cookingText:'Two cows, modest home. I don\'t have much money but I believe in this. My wife is worried it won\'t work. I need you to be completely honest — will two cows be enough?',
      satHigh:'It works! My wife is converted. My neighbours are asking questions. You should come back with more systems.',
      satLow:'My wife said "I told you so." Please help me — my marriage depends on this system working.'},
-    {id:'bishop', name:'Bishop K.',emoji:'🧑‍🤝‍🧑',x:285,y:198,cows:9,cook:2.0,budget:1100,
+    {id:'bishop', name:'Bishop K.',emoji:'🧑‍🤝‍🧑',x:285,y:198,cows:14,cook:1.2,budget:1100,
      payPref:'cash',
      greeting:'Bio-Gaz, the community hall serves three hundred families. We need serious capacity.',
-     cookingText:'Nine cows, community hall kitchen for events and a daily feeding programme. We also want to sell surplus gas to neighbours — there is real demand here. What is the largest system you can install?',
+     cookingText:'Fourteen cows, community hall kitchen for events and a daily feeding programme. We also want to sell surplus gas to neighbours — there is real demand here. What is the largest system you can install?',
      satHigh:'The hall kitchen runs every day. We\'ve started a gas-sharing scheme — three neighbouring households pipe from our system. This is transforming the whole area.',
      satLow:'The hall kitchen cannot be unreliable. Three hundred families depend on this. I need answers.'},
-    {id:'sophia', name:'Sophia',   emoji:'👩‍🔬',x:175,y:122,cows:5,cook:1.7,budget:650,
+    {id:'sophia', name:'Sophia',   emoji:'👩‍🔬',x:175,y:122,cows:5,cook:1.02,budget:650,
      payPref:'loan',
      greeting:'Excellent. I\'m running a 3-year study on bio-slurry impact on crop yield. I need a reliable system.',
      cookingText:'Five cows, research compound. I need consistent, measurable gas production. I\'ll also be testing the bio-slurry on three crop varieties. This data will be published — it matters that the system works properly.',
@@ -363,14 +363,16 @@ var VILLAGES=[
 ];
 
 var SIZES=[
-  // Standard plant sizes from the Session 2 sizing chart (CREATIVenergie plant quantities spreadsheet).
+  // Expanding bag digesters, sized as in Session 2 and the Digester Designer:
+  // 6 kg of dung per cow, mixed 1:1 with water, 40 days, plus ⅔ of a day's gas (0.04 m³/kg).
   // dung = the daily dung feed (kg) each size is built for.
-  {m3:2, label:'2 m³', dung:15, cost:180,sell:220,fee:12,goodFor:'1 cow'},
-  {m3:4, label:'4 m³', dung:24, cost:250,sell:300,fee:15,goodFor:'2 cows'},
-  {m3:6, label:'6 m³', dung:36, cost:320,sell:390,fee:17,goodFor:'3 cows'},
-  {m3:8, label:'8 m³', dung:48, cost:400,sell:500,fee:20,goodFor:'4 cows'},
-  {m3:10,label:'10 m³',dung:60, cost:480,sell:600,fee:24,goodFor:'5–6 cows'},
-  {m3:15,label:'15 m³',dung:90, cost:650,sell:800,fee:30,goodFor:'7–9 cows'},
+  {m3:0.6, label:'0.6 m³', dung:6,  cost:180,sell:220,fee:12,goodFor:'1 cow'},
+  {m3:1.3, label:'1.3 m³', dung:12, cost:250,sell:300,fee:15,goodFor:'2 cows'},
+  {m3:1.9, label:'1.9 m³', dung:18, cost:320,sell:390,fee:17,goodFor:'3 cows'},
+  {m3:2.6, label:'2.6 m³', dung:24, cost:400,sell:500,fee:20,goodFor:'4 cows'},
+  {m3:3.8, label:'3.8 m³', dung:36, cost:480,sell:600,fee:24,goodFor:'5–6 cows'},
+  {m3:5.7, label:'5.7 m³', dung:54, cost:650,sell:800,fee:30,goodFor:'7–9 cows'},
+  {m3:9.6, label:'9.6 m³', dung:90, cost:820,sell:1000,fee:36,goodFor:'10–15 cows'},
 ];
 
 var EVENTS=[
@@ -1159,9 +1161,9 @@ var CH={
   chicken:{s:1,q:'My hens make heaps of droppings. Can I feed a digester ONLY chicken manure?',lesson:'Chicken manure is very high in nitrogen (C/N 7–10). On its own it makes ammonia that poisons the microbes. Mix it with straw or cow dung.',opts:[
     {say:'Perfect, chicken manure is the best feed there is!',ff:'⏩ A month later…',scene:'🐔☠️📉',bad:'Too much nitrogen turns into ammonia. It poisons the microbes and gas production crashes.'},
     {say:'It\'s very high in nitrogen, so on its own it poisons the microbes. Mix it with straw or cow dung to balance it.',ok:true,reply:'Balance, balance. Like carrying eggs on my head!'}]},
-  onecow:{s:2,q:'If I buy ONE cow, could a digester cook all our meals?',lesson:'1 cow ≈ 10 kg dung/day ≈ 0.4 m³ gas ≈ about 45 minutes of cooking. Size from the daily dung available.',opts:[
+  onecow:{s:2,q:'If I buy ONE cow, could a digester cook all our meals?',lesson:'1 cow ≈ 6 kg of dung you can collect a day ≈ 0.24 m³ gas ≈ about 45 minutes of cooking. Size from the daily dung available.',opts:[
     {say:'One cow is plenty!',ff:'⏩ Dinner time…',scene:'🐄🔥⏱️',bad:'The gas runs out halfway through cooking breakfast. Dinner is cooked on firewood again, and you have one disappointed customer.'},
-    {say:'One cow gives about 10 kg of dung a day, enough for about 45 minutes of cooking. For all your meals you\'d need two or three cows.',ok:true,reply:'Three cows? Then I need to start saving!'}]},
+    {say:'You can collect about 6 kg of dung a day from one cow, enough for about 45 minutes of cooking. For all your meals you\'d need two or three cows.',ok:true,reply:'Three cows? Then I need to start saving!'}]},
   elder:{s:8,q:'In my day, men like you sold something shiny and vanished. Why should this village trust you?',lesson:'Trust is earned by keeping promises, fair prices and fixing problems quickly.',opts:[
     {say:'Because biogas is amazing, that\'s why.',ff:'⏩ Over chai at the market…',scene:'☕🗣️🤨',bad:'The elders aren\'t impressed by a sales pitch. "All talk," they say, and people hold off.'},
     {say:'Visit my customers and ask them yourself. I come back every week and fix problems fast.',ok:true,reply:'Hmm. Proof, not promises. I like you, young one.'}]},
@@ -1180,7 +1182,7 @@ var POST_CH=['match','double','river','kids','sawdust','valve','cold','surplus',
 
 function recSize(h){var kg=h.cows*C.DUNG_PER_COW_KG;return SIZES.find(function(s){return s.dung>=kg;})||SIZES[SIZES.length-1];}
 function sizeCh(h){
-  var rec=recSize(h),kg=h.cows*10;
+  var rec=recSize(h),kg=h.cows*C.DUNG_PER_COW_KG;
   var right={say:'With your '+h.cows+' cows you\'ll have about '+kg+' kg of dung a day. The '+rec.label+' is the right size for that.',ok:true,reply:'So the right size depends on my cows, not on showing off. That makes sense!'};
   var huge={say:'Sure! The biggest digester in the village!',ff:'⏩ Six months later…',scene:'💸🫧😩',bad:'With only '+h.cows+' cows there is nowhere near enough dung for a giant digester. They paid far more than they needed to, the extra space is wasted, and any gas they can\'t use vents as methane.'};
   var tiny={say:'Let\'s go for the smallest, cheapest one.',ff:'⏩ Dinner time…',scene:'🍲🔥⏱️',bad:'The gas runs out halfway through cooking dinner, every single night. The family goes back to firewood and feels cheated.'};
@@ -1891,7 +1893,7 @@ function prefLabel(pref){
 
 function dlgTree(h){
   var id=h.id;
-  var gd=+(h.cows*0.4).toFixed(1);
+  var gd=+(h.cows*C.DUNG_PER_COW_KG*C.GAS_PER_KG).toFixed(2);
   var surplus=+(gd-h.cook).toFixed(1);
   var matchLabel=gd>=h.cook*0.88&&gd<=h.cook*1.45
     ?'✅ Good balance — production meets cooking need'
@@ -1907,7 +1909,7 @@ function dlgTree(h){
       var canCash=h.budget>=sz.sell;
       var canLoan=G.fund>=sz.cost;
       var profit=sz.sell-sz.cost;
-      var gasOut=+(h.cows*0.4).toFixed(1);
+      var gasOut=+(h.cows*C.DUNG_PER_COW_KG*C.GAS_PER_KG).toFixed(2);
       var meetsNeed=gasOut>=h.cook*0.88;
       var sur2=+(gasOut-h.cook).toFixed(1);
       var lw=Math.round(sz.sell/C.LOAN_WEEKS);
@@ -1965,7 +1967,7 @@ function dlgTree(h){
       },
       'cows':{
         speaker:'owner',
-        text:'I have <b>'+h.cows+' cows</b>. Each produces about 10 kg of dung per day — '+h.cows*10+' kg daily. You say that produces gas?',
+        text:'I have <b>'+h.cows+' cows</b>. I can collect about '+C.DUNG_PER_COW_KG+' kg of dung a day from each — '+h.cows*C.DUNG_PER_COW_KG+' kg daily. You say that produces gas?',
         opts:[
           {label:'"Yes — at 40 litres per kg, that\'s '+gd+' m³/day. Let me explain..." →',cls:'dlg-neutral',fn:'bgDlg("'+id+'","sizing")'},
           {label:'Back',cls:'dlg-neutral',fn:'bgDlg("'+id+'","start")'},
@@ -1973,9 +1975,9 @@ function dlgTree(h){
       },
       'sizing':{
         speaker:'bg',
-        text:'<b>Manual formula:</b> 1 cow = 10 kg dung/day × 0.04 m³/kg = 0.4 m³ gas/day<br>'
-          +'<b>'+h.cows+' cows → '+h.cows*10+' kg dung/day → '+gd+' m³ gas/day</b><br>'
-          +'Daily feed: '+h.cows*10+' kg dung + '+h.cows*10+' kg water = '+h.cows*20+' kg slurry<br>'
+        text:'<b>Course formula:</b> 1 cow = '+C.DUNG_PER_COW_KG+' kg dung collected/day × '+C.GAS_PER_KG+' m³/kg = '+(C.DUNG_PER_COW_KG*C.GAS_PER_KG).toFixed(2)+' m³ gas/day<br>'
+          +'<b>'+h.cows+' cows → '+h.cows*C.DUNG_PER_COW_KG+' kg dung/day → '+gd+' m³ gas/day</b><br>'
+          +'Daily feed: '+h.cows*C.DUNG_PER_COW_KG+' kg dung + '+h.cows*C.DUNG_PER_COW_KG+' kg water = '+h.cows*C.DUNG_PER_COW_KG*2+' kg slurry<br>'
           +'Cooking demand: '+h.cook+' m³/day ('+(h.cook/C.STOVE_M3_PER_HR).toFixed(1)+' hrs × '+C.STOVE_M3_PER_HR+' m³/hr)<br>'
           +'<b>'+matchLabel+'</b><br>'
           +'<span style="font-size:0.74rem;color:#888;">⚠️ Untrained households feed inconsistently — real output varies 65–100% of expected.</span>',
@@ -1998,8 +2000,8 @@ function dlgTree(h){
         opts:SIZES.map(function(sz){
           var canCash2=h.budget>=sz.sell;
           var canLoan2=G.fund>=sz.cost;
-          var gasMatch=Math.abs(+(h.cows*0.4).toFixed(1)-h.cook)<=0.3?'✅':
-                       (+(h.cows*0.4).toFixed(1))>h.cook*1.4?'⚡':'⚠️';
+          var gasMatch=Math.abs(+(h.cows*C.DUNG_PER_COW_KG*C.GAS_PER_KG).toFixed(2)-h.cook)<=0.18?'✅':
+                       (+(h.cows*C.DUNG_PER_COW_KG*C.GAS_PER_KG).toFixed(2))>h.cook*1.4?'⚡':'⚠️';
           var label='💬 I\'d recommend the '+sz.label+': $'+sz.sell+' (good for '+sz.goodFor+')';
           var say='I\'d recommend the '+sz.label+'. It costs $'+sz.sell+'.';
           if(!canLoan2&&!canCash2)return{label:label+' · your loan fund needs $'+(sz.cost-G.fund)+' more',cls:'dlg-dim',disabled:true};
@@ -2047,7 +2049,7 @@ function dlgTree(h){
     },
     'post_start':{
       speaker:'bg',
-      text:'Feed the digester every day with '+h.cows*10+' kg of dung mixed 1:1 with water. Keep the inlet and outlet clear. Check the bag is inflating. <b>Always turn the gas valve off after cooking.</b> I\'ll come back to train your household properly.'
+      text:'Feed the digester every day with '+h.cows*C.DUNG_PER_COW_KG+' kg of dung mixed 1:1 with water. Keep the inlet and outlet clear. Check the bag is inflating. <b>Always turn the gas valve off after cooking.</b> I\'ll come back to train your household properly.'
         +(h.financing==='loan'?'<br><br>💳 <b>Loan:</b> $'+h.loanWeekly+'/week for '+h.loanWeeksLeft+' weeks. If satisfaction drops below 30% your payment pauses that week.':'')
         +(h.financing==='payg'?'<br><br>⚡ <b>PAYG:</b> I charge $'+h.paygWeekly+'/week. If you\'re unhappy (sat<50%) I get half. Below 30% — nothing that week. If things get very bad you can demand I remove the system.':''),
       opts:[{label:'"Understood. Thank you!"',cls:'dlg-ok',fn:'bgDlg("'+id+'","start2")'}]
@@ -2058,7 +2060,7 @@ function dlgTree(h){
       speaker:'owner',
       text:satText+'<br><br>'
         +'<div style="background:#f5f5f5;border-radius:6px;padding:0.4rem 0.6rem;font-size:0.75rem;color:#555;line-height:1.8;">'
-        +'<b>Expected:</b> '+h.cows*10+' kg dung/day → '+gd+' m³/day gas | Stove need: '+h.cook+' m³/day ('+(h.cook/C.STOVE_M3_PER_HR).toFixed(1)+'hrs)<br>'
+        +'<b>Expected:</b> '+h.cows*C.DUNG_PER_COW_KG+' kg dung/day → '+gd+' m³/day gas | Stove need: '+h.cook+' m³/day ('+(h.cook/C.STOVE_M3_PER_HR).toFixed(1)+'hrs)<br>'
         +(h.lastProdDay?'<b>Last week actual:</b> fed '+h.lastFeedPct+'% → '+h.lastProdDay+' m³/day produced | cooked '+h.lastCookDay+' m³/day':'<i>No data yet — advance a week first</i>')
         +'<br>Sat: <b>'+h.sat+'%</b>'
         +(h.trained?' | 🎓 Trained':'')+(h.smartMeter?' | 📡 Smart meter':'')
@@ -2253,7 +2255,7 @@ window.bgWeek=function(){
     if(!h.digester)return;
 
     // ── GAS PRODUCTION ───────────────────────────────────────────────────
-    // Manual formula: cows × C.DUNG_PER_COW_KG × C.GAS_PER_KG = cows × 0.4 m³/day
+    // Course formula: cows × C.DUNG_PER_COW_KG × C.GAS_PER_KG = cows × 0.24 m³/day
     var feedPct = h.trained
       ? Math.round(C.FEED_TRAINED_MIN   + Math.random()*(C.FEED_TRAINED_MAX   - C.FEED_TRAINED_MIN))
       : Math.round(C.FEED_UNTRAINED_MIN + Math.random()*(C.FEED_UNTRAINED_MAX - C.FEED_UNTRAINED_MIN));
@@ -2286,7 +2288,7 @@ window.bgWeek=function(){
 
     // Smart meter alerts on anomalies
     if(h.smartMeter){
-      if(fewCooking && surp > 0.3)
+      if(fewCooking && surp > 0.18)
         wl.push('📡 Smart meter at '+h.name+'\'s: very low gas use ('+cookDay+' m³/day) — they may have forgotten to cook. Visit to retrain or offer productive use!');
       else if(feedPct < 75)
         wl.push('📡 Smart meter at '+h.name+'\'s: low pressure — only feeding '+feedPct+'% of needed dung ('+Math.round(dungDay*feedPct/100)+' kg/day). Visit to retrain!');
@@ -3905,7 +3907,7 @@ updateDash();
       <th style="padding:0.4rem 0.75rem;text-align:left;border:1px solid #a5d6a7;">Game mechanic</th>
       <th style="padding:0.4rem 0.75rem;text-align:left;border:1px solid #a5d6a7;">Course lesson</th>
     </tr>
-    <tr><td style="padding:0.35rem 0.75rem;border:1px solid #dce775;color:#333;">Ask about cows → sizing formula</td><td style="padding:0.35rem 0.75rem;border:1px solid #dce775;color:#333;">Session 2 — Sizing (cows × 0.4 m³/day)</td></tr>
+    <tr><td style="padding:0.35rem 0.75rem;border:1px solid #dce775;color:#333;">Ask about cows → sizing formula</td><td style="padding:0.35rem 0.75rem;border:1px solid #dce775;color:#333;">Session 2 — Sizing (cows × 6 kg × 0.04 = 0.24 m³/day)</td></tr>
     <tr style="background:#fafafa;"><td style="padding:0.35rem 0.75rem;border:1px solid #dce775;color:#333;">Cash / Loan / PAYG payment negotiation</td><td style="padding:0.35rem 0.75rem;border:1px solid #dce775;color:#333;">Session 8 — Biogas as a business, financial models</td></tr>
     <tr><td style="padding:0.35rem 0.75rem;border:1px solid #dce775;color:#333;">PAYG customers stop paying when unhappy</td><td style="padding:0.35rem 0.75rem;border:1px solid #dce775;color:#333;">Session 8 — Long-term customer relationship management</td></tr>
     <tr style="background:#fafafa;"><td style="padding:0.35rem 0.75rem;border:1px solid #dce775;color:#333;">Loan repayment tracked week by week</td><td style="padding:0.35rem 0.75rem;border:1px solid #dce775;color:#333;">Session 8 — Cash flow and recurring income</td></tr>

@@ -58,13 +58,13 @@
     {id:'site',icon:'📍',title:'Choose the site',say:'Karibu, apprentice! This family wants a digester. First, where shall we build it? <b>Click a ? on the picture.</b>',click:true,show:'site',
       good:'Sunny, close to the cows and the kitchen, and more than 10 m from the well and 5 m from the tree. Perfect!'},
     {id:'cows',icon:'🐄',title:'Count the cows',say:'Now, how much dung will we have every day? Look at the cow pen.',q:'How much dung a day?',show:'cows',opts:[
-      {t:'4 cows × 10 kg = about 40 kg of dung a day',ok:true,good:'Each cow gives about 10 kg of dung a day, so 4 cows give about 40 kg.'},
-      {t:'4 cows × 1 kg = about 4 kg a day',scene:'🐄🥄😂',bad:'Cows make a lot more than a spoonful! You\'d build a tiny digester and waste most of the dung.',lesson:'One cow gives about 10 kg of dung a day (Session 2).'},
+      {t:'4 cows × 6 kg = about 24 kg of dung a day',ok:true,good:'A cow makes about 10 kg a day, but you can only collect about 6 kg of it (while the cows are penned). So 4 cows give about 24 kg.'},
+      {t:'4 cows × 1 kg = about 4 kg a day',scene:'🐄🥄😂',bad:'Cows make a lot more than a spoonful! You\'d build a tiny digester and waste most of the dung.',lesson:'You can collect about 6 kg of dung a day from each cow (Session 2).'},
       {t:'Count the chickens instead',scene:'🐔🐔🐔❓',bad:'The chickens look flattered, but we were counting cows!',lesson:'Size the digester from the dung you can collect every day (Session 2).'}]},
-    {id:'size',icon:'📐',title:'Pick the size',say:'40 kg of dung a day. Which standard plant size do we build?',q:'Which size?',show:'size',opts:[
-      {t:'8 m³: built for up to 48 kg of dung a day',ok:true,good:'The smallest standard size that takes all 40 kg. Not too big, not too small.'},
-      {t:'4 m³: it\'s cheaper',scene:'🍲⏱️😩',bad:'A 4 m³ plant only takes about 24 kg a day. Half the dung is wasted, and the gas runs out halfway through dinner.',lesson:'Too small wastes dung and runs out of gas. Use the sizing chart (Session 2).'},
-      {t:'20 m³: bigger is better!',scene:'💸🫧😬',bad:'Twice the cost, and there\'s nowhere near enough dung to fill it. Money wasted.',lesson:'Too big wastes money. Size from the dung you have (Session 2).'}]},
+    {id:'size',icon:'📐',title:'Pick the size',say:'24 kg of dung a day. What size of bag digester do we build?',q:'Which size?',show:'size',opts:[
+      {t:'2.6 m³: built for 24 kg of dung a day',ok:true,good:'24 kg of dung + 24 litres of water × 40 days = 1.9 m³ of slurry, plus about two-thirds of a day\'s gas (0.66 × 0.96 = 0.6 m³). Not too big, not too small.'},
+      {t:'1.3 m³: it\'s cheaper',scene:'🍲⏱️😩',bad:'A 1.3 m³ bag only takes about 12 kg a day. Half the dung is wasted, and the gas runs out halfway through dinner.',lesson:'Too small wastes dung and runs out of gas. Use the sizing chart (Session 2).'},
+      {t:'10 m³: bigger is better!',scene:'💸🫧😬',bad:'Twice the cost, and there\'s nowhere near enough dung to fill it. Money wasted.',lesson:'Too big wastes money. Size from the dung you have (Session 2).'}]},
     {id:'line',icon:'📏',title:'Reference line',say:'The materials have arrived! Bricks, cement, the bag, pipes. What do we do first?',q:'What first?',show:'line',opts:[
       {t:'Set up a level reference line with posts and string',ok:true,good:'Every depth is measured from this line, so keep it level and leave it in place.'},
       {t:'Start digging straight away',scene:'⛏️📉🤦',bad:'A lovely hole… on a slope. Without a reference line nothing is level, and the inlet and outlet end up at the wrong heights.',lesson:'Set up the reference line first. All depths are measured from it (Session 7, Step 1).'},
@@ -159,7 +159,7 @@
     // cow pen
     g+='<path d="M145 150 H235 M145 160 H235 M150 145 V170 M190 145 V170 M230 145 V170" stroke="#8d6e63" stroke-width="3"/>';
     g+='<text x="165" y="168" font-size="20">🐄</text><text x="190" y="166" font-size="20">🐄</text><text x="168" y="148" font-size="18">🐄</text><text x="197" y="146" font-size="18">🐄</text>';
-    if(d.cows&&!d.pipe)g+=an('cows','<g class="bd-new"><rect x="155" y="112" width="74" height="18" rx="9" fill="#fffde7" stroke="#3e2723"/><text x="192" y="125" text-anchor="middle" font-size="10" font-weight="800" fill="#4e342e">4 cows · 40 kg/day</text></g>');
+    if(d.cows&&!d.pipe)g+=an('cows','<g class="bd-new"><rect x="155" y="112" width="74" height="18" rx="9" fill="#fffde7" stroke="#3e2723"/><text x="192" y="125" text-anchor="middle" font-size="10" font-weight="800" fill="#4e342e">4 cows · 24 kg/day</text></g>');
     // tree, well
     g+='<rect x="452" y="110" width="12" height="60" fill="#6d4c41"/><circle cx="458" cy="100" r="32" fill="#66bb6a" stroke="#2e7d32" stroke-width="2"/><circle cx="446" cy="96" r="4" fill="#ffa726"/><circle cx="468" cy="104" r="4" fill="#ffa726"/>';
     if(d.roots)g+=an('roots','<path d="M452 175 Q420 200 392 205 M455 175 Q430 215 394 228" stroke="#795548" stroke-width="2.5" fill="none" stroke-dasharray="'+(d.rootsdone?'3,4':'0')+'" opacity="'+(d.rootsdone?0.35:1)+'"/>');
@@ -168,7 +168,7 @@
     if(S.step===0&&!d.site)SITES.forEach(function(s,i){g+='<g class="bd-site" data-site="'+i+'"><line x1="'+s.x+'" y1="170" x2="'+s.x+'" y2="138" stroke="#3e2723" stroke-width="2"/><circle cx="'+s.x+'" cy="130" r="13" fill="#ffca28" stroke="#3e2723" stroke-width="2"/><text x="'+s.x+'" y="135" text-anchor="middle" font-size="14" font-weight="900" fill="#3e2723" style="pointer-events:none;">?</text></g>';});
     if(d.site&&!d.line)g+=an('site','<g class="bd-new"><line x1="330" y1="170" x2="330" y2="140" stroke="#3e2723" stroke-width="2"/><path d="M330 140 l18 6 l-18 6 Z" fill="#e53935"/></g>');
     // the build
-    if(d.size)g+=an('size','<g class="bd-new"><rect x="292" y="40" width="76" height="20" rx="10" fill="#fff" stroke="#1b5e20" stroke-width="2"/><text x="330" y="54" text-anchor="middle" font-size="11" font-weight="900" fill="#1b5e20">8 m³ plant</text></g>');
+    if(d.size)g+=an('size','<g class="bd-new"><rect x="292" y="40" width="76" height="20" rx="10" fill="#fff" stroke="#1b5e20" stroke-width="2"/><text x="330" y="54" text-anchor="middle" font-size="11" font-weight="900" fill="#1b5e20">2.6 m³ bag</text></g>');
     if(d.line)g+=an('line','<g class="bd-new"><path d="M248 172 V138 M412 172 V138" stroke="#6d4c41" stroke-width="4"/><line x1="248" y1="142" x2="412" y2="142" stroke="#e53935" stroke-width="1.5" stroke-dasharray="5,3"/></g>');
     if(d.mark&&!d.pit)g+=an('mark','<g class="bd-new"><path d="M270 172 H390 M243 172 H267 M393 172 H417" stroke="#fff" stroke-width="3" stroke-dasharray="6,4"/></g>');
     if(d.pit)g+=an('pit','<g class="bd-rise"><rect x="270" y="170" width="120" height="85" fill="#5d4037"/></g><g class="bd-new"><path d="M418 170 Q432 150 448 170 Z" fill="#8d6e63"/></g>');
