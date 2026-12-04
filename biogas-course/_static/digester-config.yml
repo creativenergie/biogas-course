@@ -1,0 +1,192 @@
+# ═══════════════════════════════════════════════════════════════════════════
+#  Settings for the Digester Designer and the Session 2 calculator
+# ═══════════════════════════════════════════════════════════════════════════
+#  Edit the numbers here and the course pages pick them up the next time
+#  they load (after the site rebuilds). Keep the layout: two spaces per level.
+#
+#  Figures come from CREATIVenergie's "Biogas Plant Quantities with custom
+#  size" spreadsheet (Rev03, 30 July 2024), which is based on BSP Nepal's
+#  "Biogas: A Renewable Source of Energy in Nepal", unless marked otherwise.
+#
+#  The materials and labour for each plant size are in a separate, generated
+#  file: digester-build-quantities.yml (see scripts/digester_build_quantities.py).
+# ═══════════════════════════════════════════════════════════════════════════
+
+# ── Course figures (used by the Session 2 calculator) ──────────────────────
+course:
+  dung_per_cow_kg: 10        # kg of dung per cow per day
+  gas_per_kg_dung: 0.04      # m³ of biogas per kg of cow dung
+  stove_m3_per_hour: 0.5     # m³ of biogas a stove burns per hour
+  bucket_litres: 20          # a typical bucket; 20 litres of dung ≈ 20 kg
+
+# ── Climate ────────────────────────────────────────────────────────────────
+# retention_days: how long the slurry stays in the digester.
+# size_factor: how much bigger the plant must be than in a warm climate.
+climates:
+  - id: warm
+    name: Warm (tropical lowlands)
+    retention_days: 40
+    size_factor: 1.0
+  - id: cool
+    name: Cooler (highlands, or a cold season)
+    retention_days: 50
+    size_factor: 1.25
+
+# ── What goes in the digester ──────────────────────────────────────────────
+# gas_max / gas_avg: m³ of biogas per kg of feed (best case / typical).
+# cn: carbon-to-nitrogen ratio. The mix should be 20–30.
+# per_animal_kg: kg per animal per day, if people enter animals rather than kg.
+# min_retention_days: if set, the plant must keep this feed at least this long.
+# not_for_food_crops: true shows a warning that the slurry must not go on food crops.
+# estimate: true marks figures that are NOT from the spreadsheet and need checking.
+feeds:
+  - id: cow
+    name: Cow dung
+    animal: cows
+    per_animal_kg: 10        # course figure
+    gas_max: 0.04
+    gas_avg: 0.0315
+    cn: 24
+  - id: pig
+    name: Pig dung
+    gas_max: 0.059
+    gas_avg: 0.0495
+    cn: 18
+  - id: chicken
+    name: Chicken droppings
+    gas_max: 0.116
+    gas_avg: 0.0905
+    cn: 10
+  - id: human
+    name: Toilet waste (human excreta)
+    gas_max: 0.028
+    gas_avg: 0.024
+    cn: 8
+    min_retention_days: 95
+    not_for_food_crops: true
+  - id: abattoir
+    name: Slaughterhouse waste (rumen contents, blood)
+    gas_max: 0.06          # ESTIMATE: not in the spreadsheet, please check
+    gas_avg: 0.04          # ESTIMATE: not in the spreadsheet, please check
+    cn: 8                  # ESTIMATE: blood is very nitrogen-rich, so mix with carbon-rich waste
+    not_for_food_crops: true
+    estimate: true
+  - id: kitchen
+    name: Kitchen and vegetable waste
+    gas_max: 0.0267
+    gas_avg: 0.025
+    cn: 73
+  - id: straw
+    name: Rice straw
+    gas_max: 0.0267
+    gas_avg: 0.025
+    cn: 73
+
+# ── Things that use gas ────────────────────────────────────────────────────
+# m3_per_hour: biogas used per hour. default_count / default_hours: what the
+# designer starts with.
+appliances:
+  - id: stove2
+    name: Stove, small (2″ burner)
+    m3_per_hour: 0.33
+    default_count: 1
+    default_hours: 2
+    counts_as: stove
+  - id: stove4
+    name: Stove, medium (4″ burner)
+    m3_per_hour: 0.44
+    counts_as: stove
+  - id: stove6
+    name: Stove, large (6″ burner)
+    m3_per_hour: 0.57
+    counts_as: stove
+  - id: lamp1
+    name: Lamp, 1 mantle
+    m3_per_hour: 0.075
+    counts_as: lamp
+  - id: lamp2
+    name: Lamp, 2 mantles
+    m3_per_hour: 0.14
+    counts_as: lamp
+  - id: fridge
+    name: Refrigerator
+    m3_per_hour: 0.07
+  - id: incubator
+    name: Incubator
+    m3_per_hour: 0.06
+  - id: fan
+    name: Table fan (12″)
+    m3_per_hour: 0.17
+  - id: heater
+    name: Room heater (12″)
+    m3_per_hour: 0.15
+  - id: engine
+    name: Engine (1 HP)
+    m3_per_hour: 0.4
+  - id: generator
+    name: Generator (1 kW)
+    m3_per_hour: 0.56
+
+# ── Standard plant sizes (fixed dome, cow dung) ────────────────────────────
+# dung_kg: the daily dung each size is built for (mixed 1:1 with water).
+standard_sizes:
+  - {m3: 2,  dung_kg: 15,  cattle: "1–2",  people: "2–3",   lamps: 1, stoves: 1}
+  - {m3: 4,  dung_kg: 24,  cattle: "2–3",  people: "3–4",   lamps: 2, stoves: 1}
+  - {m3: 6,  dung_kg: 36,  cattle: "3–4",  people: "3–6",   lamps: 2, stoves: 1}
+  - {m3: 8,  dung_kg: 48,  cattle: "4–6",  people: "4–7",   lamps: 3, stoves: 2}
+  - {m3: 10, dung_kg: 60,  cattle: "6–9",  people: "7–10",  lamps: 6, stoves: 2}
+  - {m3: 15, dung_kg: 90,  cattle: "9–14", people: "10–12", lamps: 8, stoves: 3}
+  - {m3: 20, dung_kg: 120, cattle: "14+",  people: "",      lamps: "", stoves: 4}
+
+# A design bigger than the largest standard size is shown as a custom size.
+custom_design:
+  depth_to_diameter: 2.5     # D:H ratio, usually 2–2.5
+
+# ── Prices by country ──────────────────────────────────────────────────────
+# price: the cost of ONE pack of the item, in the local currency.
+# pack: how much of the item comes in one pack (for example sand by the 5 m³
+#       load, rebar in 12 ft = 1.83 m bars). The designer buys whole packs.
+# Leave an item out (or set price: 0) if you don't know its price: the
+# designer shows "price not set" for it.
+# Labour is priced per day. per_gbp: local currency per £1, to show a £ total.
+# The prices below are from 2011: please update them!
+countries:
+  - id: kenya
+    name: Kenya
+    currency: KSh
+    prices_from: 2011
+    per_gbp: 135
+    labour_per_day: {skilled: 500, labourer: 250}
+    materials:
+      Brick:              {price: 6,    pack: 1}
+      Cement:             {price: 850,  pack: 1}
+      Sand:               {price: 600,  pack: 1}
+      Gravel:             {price: 600,  pack: 1}
+      8mm rebar:          {price: 390,  pack: 1}
+      100mm Inlet pipe:   {price: 1500, pack: 6}
+
+  - id: ghana
+    name: Ghana
+    currency: GH₵
+    prices_from: October 2011
+    per_gbp: 2.42
+    labour_per_day: {skilled: 20, labourer: 8}
+    materials:
+      Brick:                     {price: 0.4, pack: 1}
+      Cement:                    {price: 14.5, pack: 1}
+      Sand:                      {price: 70,  pack: 5}
+      Gravel:                    {price: 90,  pack: 5}
+      Acrylic paint:             {price: 3.5, pack: 10}
+      8mm rebar:                 {price: 3,   pack: 1.829}
+      0.5” GI pipe:              {price: 15,  pack: 6.098}
+      0.25” GI pipe:             {price: 15,  pack: 6.098}
+      reducing bend 0.5”-0.25”:  {price: 4,   pack: 1}
+      0.25” Main Gas valve:      {price: 6,   pack: 1}
+      0.25” tee:                 {price: 3,   pack: 1}
+      0.25” nipple:              {price: 2,   pack: 1}
+      0.25” 90º bends:           {price: 2,   pack: 1}
+      Lamps:                     {price: 45,  pack: 1}
+      Stoves:                    {price: 45,  pack: 1}
+      Rubber hose:               {price: 10,  pack: 1.829}
+      Teflon tape:               {price: 1,   pack: 1.829}
+      100mm Inlet pipe:          {price: 7,   pack: 3.049}

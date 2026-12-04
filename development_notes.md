@@ -260,6 +260,28 @@ Course goes live at: `https://YOUR_USERNAME.github.io/biogas-course`
 
 ---
 
+## Digester Designer and its settings
+
+Public page: `digester-designer.md` (https://learn.creativenergie.co.uk/digester-designer.html). Anyone can open it without a course code, and every design can be shared as a link.
+
+| File | What it holds | How to change it |
+|---|---|---|
+| `_static/digester-config.yml` | Feeds and their gas yields, appliances, climates, the standard sizing chart, prices per country, and the course figures used by Session 2's calculators | Edit by hand, commit, push. The pages read it when they load. |
+| `_static/digester-build-quantities.yml` | Dimensions, materials and labour for each standard size (2–20 m³) | Generated: run `python scripts/digester_build_quantities.py "<spreadsheet>.xlsx"` (needs LibreOffice and openpyxl) |
+| `_static/digester-designer.js` / `.css` | The designer's calculations and layout | Code |
+
+Prices in the settings file are from 2011 and only Kenya and Ghana have any. Add a country by copying a country block.
+
+---
+
+## Offline use, game link and play counts (4 December 2026)
+
+- **Offline:** `_root/sw.js` (service worker, copied to the site root) and `_static/offline.js` (the "📥 Use offline" button). Pages are saved as learners visit them; "Save the whole course" saves everything (~25 MB). Online, pages, scripts and settings are always fetched fresh. Change `VERSION` in `sw.js` to make phones drop their saved copy.
+- **Public game link:** https://learn.creativenergie.co.uk/game/ (`_root/game/index.html` redirects to the game with `?from=link`). The game page needs no course code, like the Digester Designer (`isPublic` in `progress.js`).
+- **Play counts:** each game start calls the Apps Script `gameplay` action (random player id, course or link, phone or computer; no personal details). Totals are in the "Game stats" tab of the Google Sheet.
+- **Build animation:** `_static/build-animation.js`, shown in Session 7.
+- Jupyter Book includes each `html_js_files` script twice on every page (it was already doing this). `offline.js` guards against it; `progress.js` and `quiz.js` don't.
+
 ## To Do (as of 23 November 2026)
 
 Work in progress is on the branch `course-feedback-and-game-update` (not yet merged into `main`, which would update the live site).
@@ -273,12 +295,19 @@ Work in progress is on the branch `course-feedback-and-game-update` (not yet mer
 - [ ] Paste the new `apps-script/Code.gs` into the Apps Script editor
 - [ ] Deploy → Manage deployments → Edit → Version: New version → Deploy (keeps the same URL)
 - [ ] Check that a "GameScores" tab appears in the Google Sheet after the first finished game
+- [ ] Check that "GamePlays" and "Game stats" tabs appear after the first game is started (they count plays; needs the new Code.gs deployed)
 
 ### Game content to confirm
-- [ ] Digester sizes: the game uses 4/8/15 m³, Session 2 uses 5/6/10 m³. Align them?
-- [ ] Session 2: the Twenty Cow digester is listed as 10 m³, which doesn't match the course formula (about 24 m³)
+- [x] Digester sizes now follow the standard sizing chart in `30July2024 Biogas Plant Quantities with custom size Rev03.xlsx` (2, 4, 6, 8, 10, 15, 20 m³), in Session 2 and the game (the game uses 2–15 m³)
+- [ ] Confirm whether to keep the old "Five Cow / Six Cow / Twenty Cow" names (removed for now, as they don't match the chart)
 - [ ] Equipment gas use and family income (only the brooder's 0.3 m³/hour and $220 come from the course; the lamp, chopper and dryer figures are estimates)
 - [ ] Game balance and difficulty after playtesting with learners (starting money: $150 cash + $300 loan fund; 8 weeks per village)
+
+### Digester Designer
+- [ ] Update the 2011 prices in `_static/digester-config.yml`, and add prices for the items marked "price not set"
+- [ ] Add more countries (copy a country block)
+- [ ] Check the designer's results against real CREATIVenergie builds
+- [ ] Decide whether the designer should also offer CREATIVenergie's bag digesters (it currently designs fixed dome plants, as the spreadsheet does)
 
 ### Fundraising (see `fundraising_ideas.md`)
 - [ ] Discuss with CREATIVenergie

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 380" role="img" aria-label="A stovetop pressure cooker on a biogas stove, with steam coming from the weight valve">
+  <rect width="520" height="380" fill="#ffffff"/>
+  <!-- steam from the valve -->
+  <g fill="none" stroke="#81d4fa" stroke-width="5" stroke-linecap="round">
+    <path d="M250 70 q-14 -16 0 -30 q14 -14 0 -30"/>
+    <path d="M276 78 q12 -14 0 -28 q-12 -14 0 -28"/>
+  </g>
+  <!-- stove -->
+  <rect x="120" y="300" width="280" height="22" rx="4" fill="#1b5e20"/>
+  <rect x="135" y="322" width="16" height="44" fill="#1b5e20"/><rect x="369" y="322" width="16" height="44" fill="#1b5e20"/>
+  <g fill="#4fc3f7"><path d="M200 300 q8 -26 16 0z"/><path d="M228 300 q8 -30 16 0z"/><path d="M256 300 q8 -30 16 0z"/><path d="M284 300 q8 -30 16 0z"/><path d="M312 300 q8 -26 16 0z"/></g>
+  <!-- pot body -->
+  <path d="M150 140 H370 V270 Q370 292 348 292 H172 Q150 292 150 270 Z" fill="#cfd8dc" stroke="#455a64" stroke-width="5"/>
+  <path d="M168 170 V262 M188 166 V268" stroke="#eceff1" stroke-width="8" stroke-linecap="round"/>
+  <!-- lid with locking rim -->
+  <path d="M140 140 Q260 96 380 140 Z" fill="#b0bec5" stroke="#455a64" stroke-width="5" stroke-linejoin="round"/>
+  <rect x="136" y="134" width="248" height="14" rx="6" fill="#90a4ae" stroke="#455a64" stroke-width="4"/>
+  <!-- weight valve -->
+  <rect x="252" y="92" width="16" height="22" rx="3" fill="#37474f"/>
+  <circle cx="260" cy="88" r="11" fill="#e53935" stroke="#37474f" stroke-width="4"/>
+  <!-- safety valve -->
+  <circle cx="310" cy="118" r="6" fill="#ffca28" stroke="#37474f" stroke-width="3"/>
+  <!-- long handles -->
+  <path d="M380 144 H486 Q498 144 498 156 Q498 166 486 166 H384" fill="#37474f"/>
+  <path d="M370 196 H470 Q482 196 482 208 Q482 218 470 218 H370" fill="#37474f"/>
+  <!-- label -->
+  <text x="260" y="226" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#37474f">PRESSURE</text>
+  <text x="260" y="252" text-anchor="middle" font-family="Arial, sans-serif" font-size="20" font-weight="700" fill="#37474f">COOKER</text>
+</svg>

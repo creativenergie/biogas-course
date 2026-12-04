@@ -56,6 +56,18 @@ Before starting, confirm you have:
 
 ## Step-by-Step Construction
 
+### 🎬 Watch the whole build
+
+This animation follows every step of building the CREATIVenergie Expanding Bag Digester, from the reference line to the first blue flame. It shows the current design, with **square block inlet and outlet chambers**, and a **tin-sheet cover** over the bag. Use ⏮ ⏭ to move between steps, or click the bar to jump to one.
+
+```{raw} html
+<div id="ba-app"></div>
+<script src="../_static/build-animation.js"></script>
+```
+
+The steps below explain each stage in more detail, with photos from real builds.
+
+
 ### Step 1: Set Up the Reference Line
 
 Establish a horizontal reference line across the site using posts and string. All depth measurements during construction will be taken from this line.
@@ -185,6 +197,10 @@ Step 8b: Outlet cover secured with a hinge. Both covers should open easily for d
 :width: 85%
 
 Step 8 complete: both covers fitted and hinged, and the surface around the digester tidied.
+```
+
+```{warning}
+**Cover the whole digester, not just the inlet and outlet.** An uncovered bag is damaged by strong sun, which makes the plastic brittle, and by animals, children and falling branches. Lay tin sheets over the trench, or build a small greenhouse over it, which also keeps the digester warm so it makes more gas. Finally, put a fence around the digester with a gate, and fix the biogas warning sign to it.
 ```
 
 ### Step 9: Connect the Pipework

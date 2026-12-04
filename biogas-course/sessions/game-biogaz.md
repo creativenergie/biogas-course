@@ -363,9 +363,14 @@ var VILLAGES=[
 ];
 
 var SIZES=[
-  {m3:4, label:'Small (4 m³)', cost:250,sell:300,fee:15,goodFor:'2–3 cows'},
-  {m3:8, label:'Medium (8 m³)',cost:400,sell:500,fee:20,goodFor:'4–5 cows'},
-  {m3:15,label:'Large (15 m³)',cost:650,sell:800,fee:30,goodFor:'7–8+ cows'},
+  // Standard plant sizes from the Session 2 sizing chart (CREATIVenergie plant quantities spreadsheet).
+  // dung = the daily dung feed (kg) each size is built for.
+  {m3:2, label:'2 m³', dung:15, cost:180,sell:220,fee:12,goodFor:'1 cow'},
+  {m3:4, label:'4 m³', dung:24, cost:250,sell:300,fee:15,goodFor:'2 cows'},
+  {m3:6, label:'6 m³', dung:36, cost:320,sell:390,fee:17,goodFor:'3 cows'},
+  {m3:8, label:'8 m³', dung:48, cost:400,sell:500,fee:20,goodFor:'4 cows'},
+  {m3:10,label:'10 m³',dung:60, cost:480,sell:600,fee:24,goodFor:'5–6 cows'},
+  {m3:15,label:'15 m³',dung:90, cost:650,sell:800,fee:30,goodFor:'7–9 cows'},
 ];
 
 var EVENTS=[
@@ -1173,7 +1178,7 @@ CH.slurryveg={s:5,q:'If I use bio-slurry on my vegetables, will they be safe to 
 var PRE_CH=['well','far','tree','water','pit','leaktest','trust'];
 var POST_CH=['match','double','river','kids','sawdust','valve','cold','surplus','pinhole','discount'];
 
-function recSize(h){return h.cows<=3?SIZES[0]:h.cows<=6?SIZES[1]:SIZES[2];}
+function recSize(h){var kg=h.cows*C.DUNG_PER_COW_KG;return SIZES.find(function(s){return s.dung>=kg;})||SIZES[SIZES.length-1];}
 function sizeCh(h){
   var rec=recSize(h),kg=h.cows*10;
   var right={say:'With your '+h.cows+' cows you\'ll have about '+kg+' kg of dung a day. The '+rec.label+' is the right size for that.',ok:true,reply:'So the right size depends on my cows, not on showing off. That makes sense!'};
@@ -1186,7 +1191,7 @@ function sizeCh(h){
     if(rec!==SIZES[0])opts.push(tiny);
   } else {
     q='Can\'t we just get the tiniest digester? It\'s the cheapest!';
-    if(rec===SIZES[0])opts=[{say:'Yes, with your '+h.cows+' cows the Small one is exactly right.',ok:true,reply:'Cheap AND right? My lucky day!'},huge];
+    if(rec===SIZES[0])opts=[{say:'Yes, with your '+h.cows+' cows the smallest one is exactly right.',ok:true,reply:'Cheap AND right? My lucky day!'},huge];
     else opts=[tiny,right,huge];
   }
   return {s:2,q:q,lesson:'Size the digester from the dung you have each day. Too big wastes money and vents methane; too small runs out of gas.',opts:opts};
@@ -1329,8 +1334,8 @@ var EQUIP=[
    fail:'The dryer went cold overnight and a whole batch of coffee went mouldy. Ouch.'}
 ];
 function eqById(id){return EQUIP.find(function(e){return e.id===id;});}
-// A digester can only digest so much dung: about 2/3 of it holds slurry, slurry stays ~40 days, and dung is mixed 1:1 with water.
-function capDung(sz){return Math.round(sz.m3*25/3);}
+// A digester can only take so much dung: each standard size is built for a set daily dung feed (Session 2 sizing chart).
+function capDung(sz){return sz.dung;}
 function gasMade(h){var d=h.cows*C.DUNG_PER_COW_KG;if(h.digester)d=Math.min(d,capDung(h.digester));return +(d*C.GAS_PER_KG).toFixed(2);}
 function eqUse(h){return +((h.equip||[]).reduce(function(a,id){return a+eqById(id).m3d;},0)).toFixed(2);}
 function spareGas(h){return +(gasMade(h)-h.cook-eqUse(h)).toFixed(2);}
@@ -1393,7 +1398,7 @@ window.bgBuyEq=function(id,eid,mode){
   bgDlg(id,'menu');
 };
 window.bgUpgrade=function(id){
-  var h=G.hh.find(function(x){return x.id===id;});if(!h)return;
+  var h=G.hh.find(function(x){return x.id===id;});if(!h||!h.digester)return;
   var i=SIZES.indexOf(h.digester),nx=SIZES[i+1];if(!nx)return;
   var c=nx.cost-h.digester.cost,p=nx.sell-h.digester.sell;
   if(G.fund<c){chatPush('toast','💸 You need $'+c+' from your loan fund for the bigger bag, but it only has $'+G.fund+'. Top it up in your workshop.');bgDlg(id,'menu');return;}
@@ -3851,10 +3856,18 @@ window.bgBoard=function(){
     +'<button class="wk-go" onclick="closeModal()">Close</button>');
   lbCall({action:'leaderboard'},function(d){LB_LAST=d;var el=document.getElementById('bg-lb-t');if(el)el.innerHTML=lbTable(d);});
 };
+// count plays: tell the course's Apps Script each time a game starts (random player id only, no personal details)
+function lbPlay(){
+  var url=lbUrl();if(!url)return;
+  var granted=false;try{granted=localStorage.getItem('biogas_access_granted')==='true';}catch(e){}
+  var from=/[?&]from=link\b/.test(location.search)||!granted?'link':'course';
+  var device=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches?'phone':'computer';
+  try{fetch(url+'?action=gameplay&player='+lbPlayer()+'&from='+from+'&device='+device,{mode:'no-cors'});}catch(e){}
+}
 // tell the player the goal when a village starts
 var _startGame2=window.bgStartGame;
 window.bgStartGame=function(){
-  _startGame2();
+  _startGame2();lbPlay();
   var el=document.getElementById('bg-panel');
   el.insertAdjacentHTML('afterbegin','<div style="background:#fff8e1;border:2px solid #ffca28;border-radius:10px;padding:0.4rem 0.6rem;margin-bottom:0.5rem;font-size:0.85rem;color:#4e342e;">🎯 <b>Your goal in '+(VILLAGES[0].name.split('— ')[1])+':</b> '+goalText()+'. You have <b>'+C.VILLAGE_WEEKS+' weeks</b>. The faster you do it, the more bonus points!</div>');
 };

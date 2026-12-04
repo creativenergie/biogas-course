@@ -382,8 +382,10 @@ document.addEventListener('DOMContentLoaded', function () {
     || path.endsWith('/intro.html')
     || path.endsWith('/biogas-course/')
     || /\/biogas-course\/?$/.test(path);
+  // Public tools anyone can open from a shared link, without a course code
+  const isPublic = /\/(digester-designer|game-biogaz)(\.html)?$/.test(path);
 
-  if (!isAccessGranted() && !onIntro) {
+  if (!isAccessGranted() && !onIntro && !isPublic) {
     showAccessOverlay();
   } else {
     renderProgressBar();

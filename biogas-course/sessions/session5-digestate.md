@@ -45,67 +45,57 @@ By the end of this session, you will be able to:
 ```{raw} html
 <div style="background:#f8fffe;border:2px solid #c8e6c9;border-radius:10px;padding:1.25rem;margin:0 0 1.25rem 0;">
   <h4 style="margin:0 0 0.5rem;color:#1b5e20;font-size:1rem;">🔄 The Biogas Cycle — Closing the Loop</h4>
-  <p style="margin:0 0 1rem;font-size:0.875rem;color:#555;">Click each stage to learn what happens at that point.</p>
-  <div style="position:relative;max-width:480px;margin:0 auto;">
-    <svg viewBox="0 0 480 300" style="width:100%;display:block;">
-      <!-- Arrows forming a cycle -->
-      <defs>
-        <marker id="arr" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
-          <path d="M0,0 L0,6 L8,3 z" fill="#4caf50"/>
-        </marker>
-      </defs>
-      <!-- Arrow: Manure → Digester -->
-      <path d="M 130 80 Q 195 50 240 80" stroke="#4caf50" stroke-width="2" fill="none" marker-end="url(#arr)"/>
-      <!-- Arrow: Digester → Biogas -->
-      <path d="M 300 100 Q 370 80 390 130" stroke="#4caf50" stroke-width="2" fill="none" marker-end="url(#arr)"/>
-      <!-- Arrow: Digester → Bio-slurry -->
-      <path d="M 300 160 Q 370 180 390 210" stroke="#66bb6a" stroke-width="2" fill="none" marker-end="url(#arr)"/>
-      <!-- Arrow: Biogas → Cooking/Use -->
-      <path d="M 390 160 Q 430 185 390 210" stroke="#4caf50" stroke-width="1.5" fill="none" stroke-dasharray="4,3"/>
-      <!-- Arrow: Bio-slurry → Crops -->
-      <path d="M 340 250 Q 240 290 160 250" stroke="#4caf50" stroke-width="2" fill="none" marker-end="url(#arr)"/>
-      <!-- Arrow: Crops → Livestock/Farm -->
-      <path d="M 100 220 Q 50 170 90 120" stroke="#4caf50" stroke-width="2" fill="none" marker-end="url(#arr)"/>
-      <!-- Stage bubbles -->
-      <!-- Manure (top-left) -->
-      <circle cx="95" cy="95" r="52" fill="#efebe9" stroke="#bcaaa4" stroke-width="2" onclick="bsCycle(1)" style="cursor:pointer;"/>
-      <text x="95" y="90" text-anchor="middle" font-size="20" style="pointer-events:none;">🐄</text>
-      <text x="95" y="108" text-anchor="middle" font-size="11" font-weight="700" fill="#4e342e" style="pointer-events:none;">Manure</text>
-      <text x="95" y="122" text-anchor="middle" font-size="9" fill="#6d4c41" style="pointer-events:none;">daily feed</text>
-      <!-- Digester (centre) -->
-      <circle cx="255" cy="130" r="52" fill="#e8f5e9" stroke="#4caf50" stroke-width="2.5" onclick="bsCycle(2)" style="cursor:pointer;"/>
-      <text x="255" y="125" text-anchor="middle" font-size="20" style="pointer-events:none;">⚗️</text>
-      <text x="255" y="143" text-anchor="middle" font-size="11" font-weight="700" fill="#1b5e20" style="pointer-events:none;">Digester</text>
-      <text x="255" y="157" text-anchor="middle" font-size="9" fill="#2e7d32" style="pointer-events:none;">40 days</text>
-      <!-- Biogas (top-right) -->
-      <circle cx="415" cy="115" r="45" fill="#e3f2fd" stroke="#90caf9" stroke-width="2" onclick="bsCycle(3)" style="cursor:pointer;"/>
-      <text x="415" y="110" text-anchor="middle" font-size="18" style="pointer-events:none;">🔥</text>
-      <text x="415" y="127" text-anchor="middle" font-size="11" font-weight="700" fill="#0d47a1" style="pointer-events:none;">Biogas</text>
-      <text x="415" y="141" text-anchor="middle" font-size="9" fill="#1565c0" style="pointer-events:none;">cooking &amp; use</text>
-      <!-- Bio-slurry (bottom-right) -->
-      <circle cx="415" cy="230" r="45" fill="#f9fbe7" stroke="#dce775" stroke-width="2" onclick="bsCycle(4)" style="cursor:pointer;"/>
-      <text x="415" y="225" text-anchor="middle" font-size="18" style="pointer-events:none;">💧</text>
-      <text x="415" y="242" text-anchor="middle" font-size="11" font-weight="700" fill="#827717" style="pointer-events:none;">Bio-slurry</text>
-      <text x="415" y="256" text-anchor="middle" font-size="9" fill="#827717" style="pointer-events:none;">fertiliser</text>
-      <!-- Crops (bottom-centre) -->
-      <circle cx="255" cy="265" r="40" fill="#e8f5e9" stroke="#a5d6a7" stroke-width="2" onclick="bsCycle(5)" style="cursor:pointer;"/>
-      <text x="255" y="260" text-anchor="middle" font-size="18" style="pointer-events:none;">🌾</text>
-      <text x="255" y="278" text-anchor="middle" font-size="11" font-weight="700" fill="#2e7d32" style="pointer-events:none;">Crops</text>
-    </svg>
+  <p style="margin:0 0 1rem;font-size:0.875rem;color:#555;">Click each stage to learn what happens at that point. The orange ♻️ loops show that organic "waste" from the kitchen, the fields and the community can go back into the digester too.</p>
+  <div style="position:relative;max-width:600px;margin:0 auto;">
+    <svg viewBox="0 0 600 470" style="width:100%;display:block;" role="img" aria-label="The biogas cycle: cows and manure go into the digester, bio-slurry fertilises crops, crops become animal feed and food for people, biogas cooks the food, and kitchen scraps and other wastes go back into the digester">
+      <defs><marker id="arr" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0,0 L0,10 L10,5 z" fill="#43a047"/></marker><marker id="arrb" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0,0 L0,10 L10,5 z" fill="#1e88e5"/></marker><marker id="arro" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12" refX="9" refY="5" orient="auto"><path d="M0,0 L0,10 L10,5 z" fill="#fb8c00"/></marker></defs>
+      <circle cx="290" cy="215" r="135" fill="none" stroke="#e8f5e9" stroke-width="16"/>
+      <path d="M 335.1 87.8 A 135 135 0 0 1 397.1 132.8" stroke="#43a047" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+      <text x="383" y="90" text-anchor="middle" font-size="9.5" font-style="italic" font-weight="600" fill="#558b2f" paint-order="stroke" stroke="#f8fffe" stroke-width="3" style="pointer-events:none;">manure goes in</text>
+      <path d="M 425.0 218.6 A 135 135 0 0 1 401.3 291.4" stroke="#43a047" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+      <text x="440" y="267" text-anchor="middle" font-size="9.5" font-style="italic" font-weight="600" fill="#558b2f" paint-order="stroke" stroke="#f8fffe" stroke-width="3" style="pointer-events:none;">slurry flows out</text>
+      <path d="M 328.3 344.5 A 135 135 0 0 1 251.7 344.5" stroke="#43a047" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+      <text x="290" y="333" text-anchor="middle" font-size="9.5" font-style="italic" font-weight="600" fill="#558b2f" paint-order="stroke" stroke="#f8fffe" stroke-width="3" style="pointer-events:none;">fertilises</text>
+      <path d="M 178.7 291.4 A 135 135 0 0 1 155.0 218.6" stroke="#43a047" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+      <text x="181" y="254" text-anchor="middle" font-size="9.5" font-style="italic" font-weight="600" fill="#558b2f" paint-order="stroke" stroke="#f8fffe" stroke-width="3" style="pointer-events:none;">grow fodder</text>
+      <path d="M 182.9 132.8 A 135 135 0 0 1 244.9 87.8" stroke="#43a047" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+      <text x="197" y="90" text-anchor="middle" font-size="9.5" font-style="italic" font-weight="600" fill="#558b2f" paint-order="stroke" stroke="#f8fffe" stroke-width="3" style="pointer-events:none;">cows eat it</text>
+      <path d="M 102.6 275.9 A 197 197 0 0 0 477.4 154.1 L 462.1 159.1" stroke="#fb8c00" stroke-width="2.5" stroke-dasharray="7,4" fill="none" marker-end="url(#arro)" onclick="bsCycle(7)" style="cursor:pointer;"/>
+      <text x="290" y="431" text-anchor="middle" font-size="10.5" font-style="italic" font-weight="600" fill="#e65100" paint-order="stroke" stroke="#f8fffe" stroke-width="3" style="pointer-events:none;">♻️ kitchen scraps &amp; food waste</text>
+      <path d="M 473.6 155.4 L 461.2 159.4" stroke="#fb8c00" stroke-width="2.5" stroke-dasharray="7,4" fill="none" marker-end="url(#arro)"/>
+      <path d="M 167.0 313.1 L 109.1 298.4" stroke="#43a047" stroke-width="3" fill="none" marker-end="url(#arr)"/>
+      <text x="124" y="320" text-anchor="middle" font-size="9.5" font-style="italic" font-weight="600" fill="#558b2f" paint-order="stroke" stroke="#f8fffe" stroke-width="3" style="pointer-events:none;">food</text>
+      <path d="M 375.6 187.2 L 328.0 202.6" stroke="#1e88e5" stroke-width="2.5" stroke-dasharray="6,4" fill="none" marker-end="url(#arrb)"/>
+      <text x="352" y="189" text-anchor="middle" font-size="9.5" font-style="italic" font-weight="600" fill="#1565c0" paint-order="stroke" stroke="#f8fffe" stroke-width="3" style="pointer-events:none;">gas</text>
+      <path d="M 252.0 227.4 L 108.3 274.0" stroke="#1e88e5" stroke-width="2.5" stroke-dasharray="6,4" fill="none" marker-end="url(#arrb)"/>
+      <text x="131" y="255" text-anchor="middle" font-size="9.5" font-style="italic" font-weight="600" fill="#1565c0" paint-order="stroke" stroke="#f8fffe" stroke-width="3" style="pointer-events:none;">cooks it</text>
+      <g onclick="bsCycle(3)" style="cursor:pointer;"><circle cx="290.0" cy="215.0" r="40" fill="#e3f2fd" stroke="#64b5f6" stroke-width="2.5"/><text x="290.0" y="208.0" text-anchor="middle" font-size="18" style="pointer-events:none;">🔥</text><text x="290.0" y="225.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#0d47a1" style="pointer-events:none;">Biogas</text><text x="290.0" y="237.0" text-anchor="middle" font-size="8.5" fill="#0d47a1" style="pointer-events:none;">cooking &amp; light</text></g>
+      <g onclick="bsCycle(1)" style="cursor:pointer;"><circle cx="290.0" cy="80.0" r="42" fill="#efebe9" stroke="#bcaaa4" stroke-width="2.5"/><text x="290.0" y="73.0" text-anchor="middle" font-size="18" style="pointer-events:none;">🐄</text><text x="290.0" y="90.0" text-anchor="middle" font-size="10.5" font-weight="700" fill="#4e342e" style="pointer-events:none;">Cows &amp; manure</text><text x="290.0" y="102.0" text-anchor="middle" font-size="8.5" fill="#4e342e" style="pointer-events:none;">daily feed</text></g>
+      <g onclick="bsCycle(2)" style="cursor:pointer;"><circle cx="418.4" cy="173.3" r="42" fill="#e8f5e9" stroke="#43a047" stroke-width="2.5"/><text x="418.4" y="166.3" text-anchor="middle" font-size="18" style="pointer-events:none;">⚗️</text><text x="418.4" y="183.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#1b5e20" style="pointer-events:none;">Digester</text><text x="418.4" y="195.3" text-anchor="middle" font-size="8.5" fill="#1b5e20" style="pointer-events:none;">40 days</text></g>
+      <g onclick="bsCycle(4)" style="cursor:pointer;"><circle cx="369.4" cy="324.2" r="42" fill="#f9fbe7" stroke="#c0ca33" stroke-width="2.5"/><text x="369.4" y="317.2" text-anchor="middle" font-size="18" style="pointer-events:none;">💧</text><text x="369.4" y="334.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#827717" style="pointer-events:none;">Bio-slurry</text><text x="369.4" y="346.2" text-anchor="middle" font-size="8.5" fill="#827717" style="pointer-events:none;">fertiliser</text></g>
+      <g onclick="bsCycle(5)" style="cursor:pointer;"><circle cx="210.6" cy="324.2" r="42" fill="#e8f5e9" stroke="#81c784" stroke-width="2.5"/><text x="210.6" y="317.2" text-anchor="middle" font-size="18" style="pointer-events:none;">🌾</text><text x="210.6" y="334.2" text-anchor="middle" font-size="10.5" font-weight="700" fill="#2e7d32" style="pointer-events:none;">Crops</text><text x="210.6" y="346.2" text-anchor="middle" font-size="8.5" fill="#2e7d32" style="pointer-events:none;">better harvests</text></g>
+      <g onclick="bsCycle(9)" style="cursor:pointer;"><circle cx="161.6" cy="173.3" r="42" fill="#f1f8e9" stroke="#9ccc65" stroke-width="2.5"/><text x="161.6" y="166.3" text-anchor="middle" font-size="18" style="pointer-events:none;">🌿</text><text x="161.6" y="183.3" text-anchor="middle" font-size="10.5" font-weight="700" fill="#33691e" style="pointer-events:none;">Animal feed</text><text x="161.6" y="195.3" text-anchor="middle" font-size="8.5" fill="#33691e" style="pointer-events:none;">grass &amp; grains</text></g>
+      <g onclick="bsCycle(6)" style="cursor:pointer;"><circle cx="66.5" cy="287.6" r="44" fill="#fff3e0" stroke="#ffb74d" stroke-width="2.5"/><text x="66.5" y="280.6" text-anchor="middle" font-size="18" style="pointer-events:none;">🍲</text><text x="66.5" y="297.6" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e65100" style="pointer-events:none;">Food</text><text x="66.5" y="309.6" text-anchor="middle" font-size="8.5" fill="#e65100" style="pointer-events:none;">for people</text></g>
+      <g onclick="bsCycle(8)" style="cursor:pointer;"><circle cx="515.4" cy="141.8" r="44" fill="#fff8e1" stroke="#fb8c00" stroke-width="2.5" stroke-dasharray="6,3"/><text x="515.4" y="134.8" text-anchor="middle" font-size="18" style="pointer-events:none;">♻️</text><text x="515.4" y="151.8" text-anchor="middle" font-size="10.5" font-weight="700" fill="#e65100" style="pointer-events:none;">Organic waste</text><text x="515.4" y="163.8" text-anchor="middle" font-size="8.5" fill="#e65100" style="pointer-events:none;">farms &amp; towns</text></g>
+      </svg>
   </div>
   <div id="bs-info" style="margin-top:0.75rem;padding:0.6rem 0.9rem;border-radius:7px;font-size:0.875rem;background:#f5f5f5;border:1px solid #e0e0e0;color:#555;">
-    Click any stage to learn more.
+    Click any stage, or the orange ♻️ loops, to learn more.
   </div>
 </div>
 <script>
 function bsCycle(n){
   var el=document.getElementById('bs-info');
   var d=[
-    {bg:'#efebe9',c:'#4e342e',b:'#bcaaa4',h:'<strong>🐄 Manure — daily feed</strong><br>Mix fresh cow dung 1:1 with water and add daily through the inlet. Consistent daily feeding keeps the microbial population stable and gas production steady.'},
-    {bg:'#e8f5e9',c:'#1b5e20',b:'#a5d6a7',h:'<strong>⚗️ Digester — 40-day process</strong><br>Microbes break down organic matter without oxygen. Carbon is converted to methane (CH₄). Nitrogen, phosphorus, and potassium remain — but in a more plant-available form.'},
-    {bg:'#e3f2fd',c:'#0d47a1',b:'#90caf9',h:'<strong>🔥 Biogas — cooking and productive use</strong><br>Methane-rich gas rises and is piped to the stove, brooder, or other appliance. Surplus gas beyond cooking needs can power income-generating activities (see Session 6).'},
-    {bg:'#f9fbe7',c:'#827717',b:'#dce775',h:'<strong>💧 Bio-slurry — liquid fertiliser</strong><br>Fully digested material flows from the outlet continuously. It contains 2–2.5× more plant-available nitrogen than raw manure. This is the topic of Session 5!'},
-    {bg:'#e8f5e9',c:'#2e7d32',b:'#a5d6a7',h:'<strong>🌾 Crops — improved yield</strong><br>Bio-slurry applied to fields improves crop yield, reduces need for chemical fertiliser, and builds soil health over time. The farm produces more manure → the cycle continues.'},
+    {bg:'#efebe9',c:'#4e342e',b:'#bcaaa4',h:'<strong>🐄 Cows and manure — the daily feed</strong><br>The cows eat grass, grain and fodder, and their dung is mixed 1:1 with water and added through the inlet every day. Consistent daily feeding keeps the microbes healthy and the gas steady.'},
+    {bg:'#e8f5e9',c:'#1b5e20',b:'#a5d6a7',h:'<strong>⚗️ Digester — the 40-day process</strong><br>Microbes break down organic matter without oxygen. Carbon is turned into methane (CH₄). Nitrogen, phosphorus and potassium stay behind in a form plants can use more easily.'},
+    {bg:'#e3f2fd',c:'#0d47a1',b:'#90caf9',h:'<strong>🔥 Biogas — cooking and light</strong><br>The methane-rich gas is piped to the stove, lamp, brooder or other appliance. It cooks the family\'s food on a clean flame instead of a smoky fire. Spare gas can power income-generating activities (see Session 6).'},
+    {bg:'#f9fbe7',c:'#827717',b:'#dce775',h:'<strong>💧 Bio-slurry — liquid fertiliser</strong><br>Fully digested material flows from the outlet. It contains 2–2.5 times more plant-available nitrogen than raw manure. This is the topic of Session 5!'},
+    {bg:'#e8f5e9',c:'#2e7d32',b:'#a5d6a7',h:'<strong>🌾 Crops — better harvests</strong><br>Bio-slurry on the fields improves yields, cuts the need for chemical fertiliser and builds healthy soil. The harvest becomes food for the family and grass, grain and fodder for the animals.'},
+    {bg:'#fff3e0',c:'#e65100',b:'#ffcc80',h:'<strong>🍲 Food for people</strong><br>The harvest feeds the family, cooked on biogas. The peelings and leftovers don\'t have to be thrown away: they can go back into the digester (the orange loop).'},
+    {bg:'#fff3e0',c:'#e65100',b:'#ffcc80',h:'<strong>♻️ Kitchen scraps and food waste</strong><br>Vegetable peelings and food leftovers make good biogas. Chop them up and add a little at a time, mixed with the dung: a whole bucket of scraps at once can turn the digester sour (acidic). Nothing goes to waste.'},
+    {bg:'#fff8e1',c:'#e65100',b:'#ffcc80',h:'<strong>♻️ Organic waste that can feed a digester</strong><br>Almost anything that rots can make biogas. Across Africa, digesters also turn this organic \"waste\" into gas and fertiliser:<ul style=\"margin:0.3rem 0 0.2rem 1.1rem;padding:0;\"><li><b>Crop leftovers:</b> maize stalks, bean leaves, straw, banana peels and stems (chopped small)</li><li><b>Other animals:</b> pig and chicken manure (mixed with cow dung)</li><li><b>Market waste:</b> spoiled fruit and vegetables</li><li><b>Processing waste:</b> coffee pulp, cassava peels, brewery waste</li><li><b>Water hyacinth,</b> the invasive weed that chokes lakes</li></ul>Mix wastes with dung and add them gradually. Keep plastic, sand, stones, soap and chemicals out.'},
+    {bg:'#f1f8e9',c:'#33691e',b:'#c5e1a5',h:'<strong>🌿 Animal feed — grass and grains</strong><br>Some of the harvest, plus grass and fodder grown with bio-slurry, feeds the cows. Well-fed cows make more dung, which makes more gas and more fertiliser: the loop keeps turning.'},
   ][n-1];
   el.style.cssText='margin-top:0.75rem;padding:0.6rem 0.9rem;border-radius:7px;font-size:0.875rem;background:'+d.bg+';border:1px solid '+d.b+';color:'+d.c+';';
   el.innerHTML=d.h;

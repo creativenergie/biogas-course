@@ -17,5 +17,11 @@ chapters:
     title: "Session 7: Building the Digester"
   - file: sessions/session8-business
     title: "Session 8: Biogas as a Business"
+  - file: build-a-digester
+    title: "🏗️ Build a Digester: Test Yourself"
   - file: sessions/game-biogaz
     title: "🎮 Bio-Gaz: Village Entrepreneur Game"
+  - file: digester-designer
+    title: "🧮 Design Your Digester"
+  - file: going-further
+    title: "📚 Going Further"

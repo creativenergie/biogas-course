@@ -74,6 +74,9 @@ function doGet(e) {
     } else if (action === 'gamescore') {
       return handleGameScore(e.parameter);
 
+    } else if (action === 'gameplay') {
+      return handleGamePlay(e.parameter);
+
     } else if (action === 'leaderboard') {
       return respond(leaderboard(String(e.parameter.player || '')));
 
@@ -205,6 +208,58 @@ function handleGameScore(p) {
   } finally {
     lock.releaseLock();
   }
+}
+
+// ── Game plays ─────────────────────────────────────────────────────────────
+// One row each time someone starts the Bio-Gaz game. No personal details: just the game's random
+// player id, and whether they came from the course or from the public game link.
+// The "Game stats" sheet adds up the totals.
+const PLAY_SHEET  = 'GamePlays';
+const STATS_SHEET = 'Game stats';
+
+function getPlaySheet() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sheet = ss.getSheetByName(PLAY_SHEET);
+  if (!sheet) {
+    sheet = ss.insertSheet(PLAY_SHEET);
+    sheet.appendRow(['Time', 'Month', 'Player', 'From', 'Device']);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, 5).setFontWeight('bold').setBackground('#e8f5e9');
+  }
+  if (!ss.getSheetByName(STATS_SHEET)) {
+    const st = ss.insertSheet(STATS_SHEET);
+    const P = "'" + PLAY_SHEET + "'", S = "'" + GAME_SHEET + "'";
+    st.getRange(1, 1, 9, 2).setValues([
+      ['Bio-Gaz game', 'Total'],
+      ['Games started (all time)',        '=MAX(0,COUNTA(' + P + '!A:A)-1)'],
+      ['Different players (all time)',    '=IFERROR(COUNTUNIQUE(' + P + '!C2:C),0)'],
+      ['Games started this month',        '=COUNTIF(' + P + '!B:B,TEXT(TODAY(),"yyyy-mm"))'],
+      ['Different players this month',    '=IFERROR(COUNTUNIQUE(FILTER(' + P + '!C2:C,' + P + '!B2:B=TEXT(TODAY(),"yyyy-mm"))),0)'],
+      ['Started from the course',         '=COUNTIF(' + P + '!D:D,"course")'],
+      ['Started from the public link',    '=COUNTIF(' + P + '!D:D,"link")'],
+      ['Games played to the end',         '=MAX(0,COUNTA(' + S + '!A:A)-1)'],
+      ['Played on a phone',               '=COUNTIF(' + P + '!E:E,"phone")'],
+    ]);
+    st.getRange(1, 1, 1, 2).setFontWeight('bold').setBackground('#e8f5e9');
+    st.setColumnWidth(1, 240);
+  }
+  return sheet;
+}
+
+function handleGamePlay(p) {
+  const player = String(p.player || '');
+  if (!/^[a-z0-9]{8,24}$/.test(player)) return respond({ success: false, error: 'Bad player id.' });
+  const from   = p.from === 'link' ? 'link' : 'course';
+  const device = p.device === 'phone' ? 'phone' : 'computer';
+  const now = new Date();
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    getPlaySheet().appendRow([now.toISOString(), monthKey(now), player, from, device]);
+  } finally {
+    lock.releaseLock();
+  }
+  return respond({ success: true });
 }
 
 // Best score per player, ever and this month. The newest name a player used is shown.
