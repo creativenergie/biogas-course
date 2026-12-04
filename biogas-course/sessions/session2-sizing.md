@@ -50,12 +50,20 @@ Start by answering two simple questions:
 **1. How much waste can you collect each day?**
 (e.g. number of cows × kg of dung per day, or buckets of dung per day. A typical 20-litre bucket of cow dung weighs approximately 20 kg.)
 
+```{note}
+**How much dung does one cow give the digester?** A cow makes about **10 kg** of dung a day, but you can only collect it while the cows are in the kraal or shed, and you won't collect every last bit. If the cows are penned for 16 hours a day and you collect 90% of it:
+
+**10 kg × 16 ÷ 24 × 90% = 6 kg of dung per cow per day.**
+
+That's the figure we use in this course, in CREATIVenergie's plant spreadsheet and in the Digester Designer. If your cows are kept in all day, you'll collect more; if they graze all day, much less. Mixed 1:1 with water, 6 kg of dung makes **12 kg of slurry** a day.
+```
+
 **2. How much gas do you want to use?**
 (e.g. cooking time per day)
 
 ```{tip}
-A simple guide: one gas stove uses about **0.5 m³ of gas per hour**.
-So cooking for **2 hours per day** requires approximately **1 m³ of gas per day**.
+A simple guide: a small biogas stove (2″ burner) uses about **0.33 m³ of gas per hour**, and a bigger one (4″) about 0.44 m³.
+So cooking for **2 hours per day** on a small stove needs about **0.66 m³ of gas per day**. One cow's dung (6 kg × 0.04 = 0.24 m³) gives about **45 minutes** of cooking.
 ```
 
 Compare what you *have* (available feedstock) against what you *need* (desired gas use).
@@ -70,14 +78,14 @@ Compare what you *have* (available feedstock) against what you *need* (desired g
       <label style="font-size:0.85rem;color:#333;">Cows: <strong id="sd-cows-val">2</strong></label><br>
       <input type="range" id="sd-cows" min="1" max="20" value="2" step="1"
              style="width:100%;margin:0.4rem 0;" oninput="sdCalc()">
-      <div style="font-size:0.82rem;color:#2e7d32;">≈ <strong id="sd-dung-kg">20</strong> kg dung/day → <strong id="sd-supply">0.8</strong> m³ gas/day</div>
+      <div style="font-size:0.82rem;color:#2e7d32;">≈ <strong id="sd-dung-kg">12</strong> kg dung collected/day → <strong id="sd-supply">0.48</strong> m³ gas/day</div>
     </div>
     <div style="background:#fce4ec;border-radius:8px;padding:0.9rem;">
       <div style="font-weight:700;color:#880e4f;margin-bottom:0.5rem;">🔥 Demand — Daily Cooking</div>
       <label style="font-size:0.85rem;color:#333;">Cooking time: <strong id="sd-cook-val">2</strong> hrs/day</label><br>
       <input type="range" id="sd-cook" min="0.5" max="6" value="2" step="0.5"
              style="width:100%;margin:0.4rem 0;" oninput="sdCalc()">
-      <div style="font-size:0.82rem;color:#880e4f;">Needs: <strong id="sd-demand">1.0</strong> m³ gas/day</div>
+      <div style="font-size:0.82rem;color:#880e4f;">Needs: <strong id="sd-demand">0.66</strong> m³ gas/day (small stove)</div>
     </div>
   </div>
   <div id="sd-bar-wrap" style="margin-bottom:0.75rem;">
@@ -94,13 +102,13 @@ Compare what you *have* (available feedstock) against what you *need* (desired g
 <script src="https://cdnjs.cloudflare.com/ajax/libs/js-yaml/4.1.0/js-yaml.min.js"></script>
 <script>
 // Course figures. They are replaced by the values in _static/digester-config.yml when it loads.
-var BGC={dung:10,gas:0.04,stove:0.5,chart:[[2,15],[4,24],[6,36],[8,48],[10,60],[15,90],[20,120]]};
+var BGC={dung:6,gas:0.04,stove:0.33,store:0.66};
 (function(){
   if(!window.fetch||!window.jsyaml)return;
   fetch('../_static/digester-config.yml',{cache:'no-cache'}).then(function(r){return r.ok?r.text():Promise.reject();}).then(function(t){
     var c=jsyaml.load(t);
     if(c.course){BGC.dung=c.course.dung_per_cow_kg||BGC.dung;BGC.gas=c.course.gas_per_kg_dung||BGC.gas;BGC.stove=c.course.stove_m3_per_hour||BGC.stove;}
-    if(c.standard_sizes)BGC.chart=c.standard_sizes.map(function(z){return [z.m3,z.dung_kg];});
+    if(c.bag_design)BGC.store=c.bag_design.gas_stored_share||BGC.store;
     if(window.sdCalc)sdCalc();if(window.dvCalc)dvCalc();
   }).catch(function(){});
 })();
@@ -108,28 +116,28 @@ function sdCalc(){
   var cows=parseInt(document.getElementById('sd-cows').value)||1;
   var cook=parseFloat(document.getElementById('sd-cook').value)||2;
   var dungKg=cows*BGC.dung;
-  var supply=Math.round(dungKg*BGC.gas*10)/10;
-  var demand=Math.round(cook*BGC.stove*10)/10;
+  var supply=Math.round(dungKg*BGC.gas*100)/100;
+  var demand=Math.round(cook*BGC.stove*100)/100;
   document.getElementById('sd-cows-val').textContent=cows;
   document.getElementById('sd-dung-kg').textContent=dungKg;
-  document.getElementById('sd-supply').textContent=supply.toFixed(1);
+  document.getElementById('sd-supply').textContent=supply.toFixed(2);
   document.getElementById('sd-cook-val').textContent=cook % 1===0 ? cook : cook.toFixed(1);
-  document.getElementById('sd-demand').textContent=demand.toFixed(1);
+  document.getElementById('sd-demand').textContent=demand.toFixed(2);
   var maxVal=Math.max(supply,demand,0.1);
   document.getElementById('sd-bar-supply').style.width=(supply/maxVal*100)+'%';
   document.getElementById('sd-bar-demand').style.width=(demand/maxVal*100)+'%';
   var el=document.getElementById('sd-verdict');
-  var surplus=Math.round((supply-demand)*10)/10;
+  var surplus=Math.round((supply-demand)*100)/100;
   if(supply>=demand*0.95){
     el.style.cssText='padding:0.7rem 1rem;border-radius:7px;font-size:0.9rem;font-weight:600;background:#e8f5e9;color:#1b5e20;border:1.5px solid #a5d6a7;';
     el.innerHTML= surplus>0.05
-      ? '✅ Supply exceeds demand by <strong>'+surplus.toFixed(1)+'&nbsp;m³/day</strong> — you have surplus gas to explore productive uses.'
+      ? '✅ Supply exceeds demand by <strong>'+surplus.toFixed(2)+'&nbsp;m³/day</strong> — you have surplus gas to explore productive uses.'
       : '✅ Supply and demand are balanced — a good match.';
   } else {
     var shortfall=Math.abs(surplus);
     var extraCows=Math.ceil(shortfall/(BGC.dung*BGC.gas));
     el.style.cssText='padding:0.7rem 1rem;border-radius:7px;font-size:0.9rem;font-weight:600;background:#ffebee;color:#b71c1c;border:1.5px solid #ef9a9a;';
-    el.innerHTML='⚠️ Demand exceeds supply by <strong>'+shortfall.toFixed(1)+'&nbsp;m³/day</strong>. Add ~<strong>'+extraCows+' more cow(s)</strong>, reduce cooking time, or consider a smaller stove.';
+    el.innerHTML='⚠️ Demand exceeds supply by <strong>'+shortfall.toFixed(2)+'&nbsp;m³/day</strong>. Add ~<strong>'+extraCows+' more cow(s)</strong>, reduce cooking time, or consider a smaller stove.';
   }
 }
 sdCalc();
@@ -154,7 +162,7 @@ Inside the digester there are two parts:
 - **Slurry volume (Vs)** — the liquid mixture of waste and water
 - **Gas volume (Vg)** — the space where biogas collects
 
-**Total Volume = Slurry Volume (Vs) + Gas Volume (Vg)**
+**Total Volume = Slurry Volume (Vs) + the gas stored (about two-thirds of a day's gas, Vg)**
 
 The slurry volume formula is:
 
@@ -188,17 +196,23 @@ For the example above (20 kg/day):
 Vg = 0.04 × 20 = 0.8 m³/day
 ```
 
-Because gas is used daily, you only need to store about **⅔ to 1 day's worth of gas production**.
+Because gas is used every day, the bag doesn't need to hold a whole day's gas. CREATIVenergie's design stores about **two-thirds (0.66) of a day's gas**: enough for a meal, while more gas is being made.
+
+```
+Gas stored = 0.66 × Vg
+```
+
+For the example: 0.66 × 0.8 = **0.53 m³**.
 
 ---
 
 ## Step 5: Total Digester Volume
 
 ```
-Total Volume = Vs + Vg
+Total Volume = Vs + gas stored = Vs + 0.66 × Vg
 ```
 
-For our example: **1.6 + 0.8 = 2.4 m³**
+For our example: **1.6 + 0.53 = 2.1 m³**
 
 ```{figure} ../assets/image14.png
 :alt: Digester cross-section showing Vs, Vg, inlet height (Hi) and outlet height (Ho)
@@ -247,7 +261,7 @@ Cross-section diagram of the CE Expanding Bag Digester showing slurry volume (Vs
       <table style="font-size:0.82rem;width:100%;border-collapse:collapse;color:#333;line-height:1.8;">
         <tr><td>Formula</td><td style="text-align:right;">0.04 m³ × kg/day</td></tr>
         <tr><td>Daily dung</td><td style="text-align:right;"><span id="dv-s4-dung">20</span> kg/day</td></tr>
-        <tr><td>Gas storage</td><td style="text-align:right;">~1 day's production</td></tr>
+        <tr><td>Gas stored</td><td style="text-align:right;">0.66 × Vg = <span id="dv-s4-stored">0.53</span> m³</td></tr>
       </table>
       <div style="font-size:1.15rem;font-weight:900;color:#6a1b9a;margin-top:0.5rem;border-top:2px solid #ce93d8;padding-top:0.4rem;">Vg = <span id="dv-vg-result">0.80</span> m³</div>
     </div>
@@ -255,7 +269,7 @@ Cross-section diagram of the CE Expanding Bag Digester showing slurry volume (Vs
 
   <!-- Step 5: visual digester -->
   <div style="background:white;border:1.5px solid #a5d6a7;border-radius:8px;padding:1rem;margin-bottom:0.9rem;">
-    <div style="font-size:0.75rem;font-weight:700;color:#1b5e20;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.9rem;">Step 5 — Total Volume = Vs + Vg</div>
+    <div style="font-size:0.75rem;font-weight:700;color:#1b5e20;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.9rem;">Step 5 — Total Volume = Vs + gas stored (0.66 × Vg)</div>
     <div style="display:flex;align-items:flex-start;gap:1.2rem;flex-wrap:wrap;">
       <svg viewBox="0 0 110 185" width="100" height="175" style="flex:0 0 100px;display:block;">
         <defs>
@@ -274,10 +288,10 @@ Cross-section diagram of the CE Expanding Bag Digester showing slurry volume (Vs
       </svg>
       <div style="flex:1;min-width:150px;">
         <div style="font-size:0.88rem;line-height:2.2;color:#333;">
-          <div><span style="display:inline-block;width:13px;height:13px;background:#aed581;border-radius:3px;vertical-align:middle;margin-right:5px;"></span>Vg (gas) = <strong style="color:#1b5e20;font-size:1rem;"><span id="dv-total-vg">0.80</span> m³</strong></div>
+          <div><span style="display:inline-block;width:13px;height:13px;background:#aed581;border-radius:3px;vertical-align:middle;margin-right:5px;"></span>Gas stored = <strong style="color:#1b5e20;font-size:1rem;"><span id="dv-total-vg">0.53</span> m³</strong></div>
           <div><span style="display:inline-block;width:13px;height:13px;background:#64b5f6;border-radius:3px;vertical-align:middle;margin-right:5px;"></span>Vs (slurry) = <strong style="color:#1565c0;font-size:1rem;"><span id="dv-total-vs">1.60</span> m³</strong></div>
           <div style="border-top:2px solid #e0e0e0;margin:0.3rem 0 0.4rem;"></div>
-          <div><strong style="font-size:1.25rem;color:#1b5e20;">Total = <span id="dv-total-result">2.40</span> m³</strong></div>
+          <div><strong style="font-size:1.25rem;color:#1b5e20;">Total = <span id="dv-total-result">2.13</span> m³</strong></div>
         </div>
         <div style="margin-top:1rem;">
           <div style="font-size:0.75rem;color:#888;margin-bottom:0.25rem;">Volume split: <span id="dv-vg-pct">33</span>% gas · <span id="dv-vs-pct">67</span>% slurry</div>
@@ -306,7 +320,8 @@ function dvCalc(){
   var slurryM3=slurryKg/1000;
   var Vs=slurryM3*rt;
   var Vg=BGC.gas*dung;
-  var total=Vs+Vg;
+  var stored=BGC.store*Vg;
+  var total=Vs+stored;
   var vsPct=Math.round(Vs/total*100);
   var vgPct=100-vsPct;
   document.getElementById('dv-s3-dung').textContent=dung;
@@ -318,7 +333,8 @@ function dvCalc(){
   document.getElementById('dv-s4-dung').textContent=dung;
   document.getElementById('dv-vg-result').textContent=Vg.toFixed(2);
   document.getElementById('dv-total-vs').textContent=Vs.toFixed(2);
-  document.getElementById('dv-total-vg').textContent=Vg.toFixed(2);
+  document.getElementById('dv-total-vg').textContent=stored.toFixed(2);
+  document.getElementById('dv-s4-stored').textContent=stored.toFixed(2);
   document.getElementById('dv-total-result').textContent=total.toFixed(2);
   document.getElementById('dv-vs-pct').textContent=vsPct;
   document.getElementById('dv-vg-pct').textContent=vgPct;
@@ -335,12 +351,10 @@ function dvCalc(){
   document.getElementById('dv-divide-line').setAttribute('y2',base-slurryH);
   document.getElementById('dv-label-vg').setAttribute('y',top+gasH/2+4);
   document.getElementById('dv-label-vs').setAttribute('y',base-slurryH/2+4);
-  // Standard plant sizes from the sizing chart below (daily dung feed each size is built for)
-  var CHART=BGC.chart,pick=null;
-  for(var c=0;c<CHART.length;c++){if(dung<=CHART[c][1]){pick=CHART[c];break;}}
-  var html='<strong style="color:#1b5e20;font-size:1rem;">The formula gives about '+total.toFixed(1)+' m³.</strong><br>';
-  if(!pick)html+='<span style="color:#e65100;font-size:0.85rem;">That is more dung than the largest standard size (20 m³ takes 120 kg a day). Use a custom design, or two digesters.</span>';
-  else html+='<span style="color:#2e7d32;font-size:0.85rem;">&#x2705; Standard plant size for '+dung+' kg of dung a day: <b>'+pick[0]+' m³</b> (built for up to '+pick[1]+' kg a day). See the sizing chart below.</span>';
+  // the full design (bag size, drawings, build guide and costs) is in the Digester Designer
+  var cows=Math.max(1,Math.round(dung/BGC.dung));
+  var html='<strong style="color:#1b5e20;font-size:1rem;">Your digester needs about '+total.toFixed(1)+' m³.</strong><br>'
+    +'<span style="color:#2e7d32;font-size:0.85rem;">That\'s about '+cows+' cow'+(cows>1?'s':'')+'\' dung ('+BGC.dung+' kg each a day). For the bag size, drawings with every measurement, a step-by-step build guide and costs, <a href="../digester-designer.html#d=f.cowCount%3D'+(dung/BGC.dung).toFixed(1)+'%26s.water%3D'+water+'%26s.ret%3D'+rt+'%26a.stove2%3D1x2">open this design in the Digester Designer</a>.</span>';
   document.getElementById('dv-rec').innerHTML=html;
 }
 dvCalc();
@@ -353,19 +367,21 @@ dvCalc();
 
 ### Quick Reference: Common Digester Sizes
 
-This standard sizing chart comes from CREATIVenergie's biogas plant quantities spreadsheet (Rev03, July 2024), based on cow-dung plants built by the Biogas Support Programme in Nepal. Each size assumes the dung is mixed 1:1 with water.
+These are CREATIVenergie Expanding Bag Digesters, sized the way this session teaches: **6 kg of dung per cow**, mixed **1:1 with water**, kept **40 days**, plus about two-thirds of a day's gas (0.04 m³ of gas per kg of dung). The bag sizes come from CREATIVenergie's plant spreadsheet, the same as the [🧮 Digester Designer](../digester-designer.md).
 
-| Plant size | Daily dung | Daily water | Cattle needed | People it cooks for | Lamps | Stoves |
+| Cows | Dung a day | Water a day | Bag size | Bag (across × long) | Gas a day | Cooking time (small stove) |
 |---|---|---|---|---|---|---|
-| **2 m³** | 15 kg | 15 litres | 1–2 | 2–3 | 1 | 1 |
-| **4 m³** | 24 kg | 24 litres | 2–3 | 3–4 | 2 | 1 |
-| **6 m³** | 36 kg | 36 litres | 3–4 | 3–6 | 2 | 1 |
-| **8 m³** | 48 kg | 48 litres | 4–6 | 4–7 | 3 | 2 |
-| **10 m³** | 60 kg | 60 litres | 6–9 | 7–10 | 6 | 2 |
-| **15 m³** | 90 kg | 90 litres | 9–14 | 10–12 | 8 | 3 |
-| **20 m³** | 120 kg | 120 litres | 14+ | — | — | 4 |
+| **1** | 6 kg | 6 litres | **0.6 m³** | 0.80 × 1.27 m | 0.24 m³ | 44 min |
+| **2** | 12 kg | 12 litres | **1.3 m³** | 1.00 × 1.63 m | 0.48 m³ | 1.5 hours |
+| **3** | 18 kg | 18 litres | **1.9 m³** | 1.20 × 1.69 m | 0.72 m³ | 2 hours |
+| **4** | 24 kg | 24 litres | **2.6 m³** | 1.30 × 1.92 m | 0.96 m³ | 3 hours |
+| **6** | 36 kg | 36 litres | **3.8 m³** | 1.50 × 2.17 m | 1.44 m³ | 4.5 hours |
+| **8** | 48 kg | 48 litres | **5.1 m³** | 1.60 × 2.54 m | 1.92 m³ | 6 hours |
+| **10** | 60 kg | 60 litres | **6.4 m³** | 1.70 × 2.81 m | 2.40 m³ | 7.5 hours |
+| **15** | 90 kg | 90 litres | **9.6 m³** | 2.00 × 3.05 m | 3.60 m³ | 11 hours |
+| **20** | 120 kg | 120 litres | **12.8 m³** | 2.16 × 3.48 m | 4.80 m³ | 14.5 hours |
 
-These standard sizes are a little bigger than the Vs + Vg formula gives with 40 days' retention. They roughly match the formula with about 60 days' retention, which leaves a margin for cooler weather and days when feeding is missed. For example, 36 kg of dung a day: Vs = 72 litres × 60 days = 4.3 m³, plus Vg = 1.4 m³, gives about 5.8 m³, so a 6 m³ plant.
+Cooking time is on a small (2″) stove using 0.33 m³ an hour. In cooler places the slurry needs longer in the digester, so the bag must be bigger: the Digester Designer works this out for you, with the full materials list and a step-by-step build guide.
 
 ```{figure} ../assets/feedstock-worksheet.jpg
 :alt: Feedstock and Biogas Needs Worksheet — daily feedstock available, current energy use, target biogas use
@@ -391,11 +407,11 @@ Use this worksheet to record your daily feedstock, current energy use, and targe
   </div>
 
   <div class="quiz-question" data-question="s2q2" data-type="number"
-       data-answer="0.5" data-tolerance="0.05"
-       data-hint="A single biogas stove burns 0.5 m³ per hour.">
-    <p><strong><span class="q-type-badge num">Number</span> Q2. How many cubic metres (m³) of biogas does a single stove consume per hour?</strong></p>
+       data-answer="0.33" data-tolerance="0.03"
+       data-hint="A small (2″) biogas stove burns about 0.33 m³ per hour.">
+    <p><strong><span class="q-type-badge num">Number</span> Q2. How many cubic metres (m³) of biogas does a small (2″) biogas stove use per hour?</strong></p>
     <input type="number" data-number="s2q2" placeholder="Enter m³" step="0.1" min="0" max="10">
-    <p class="quiz-input-hint">Enter a decimal, e.g. 0.5</p>
+    <p class="quiz-input-hint">Enter a decimal, e.g. 0.25</p>
     <p class="feedback" id="s2q2-feedback"></p>
   </div>
 
@@ -453,9 +469,10 @@ Use this worksheet to record your daily feedstock, current energy use, and targe
 
 ## Summary
 
-- Size the digester based on **available feedstock** and **desired gas use**.
+- Size the digester based on **available feedstock** and **desired gas use**. You can collect about **6 kg of dung per cow per day** (10 kg × 16 h ÷ 24 × 90%).
 - Use the formula: **Vs = daily slurry input × retention time**
 - Gas volume: **Vg = 0.04 m³ × daily kg of dung**
-- Total volume = Vs + Vg
+- Total volume = Vs + gas stored (about **0.66 × Vg**)
+- A small stove uses about **0.33 m³ an hour**, so one cow gives about 45 minutes of cooking
 
 In the next session we will learn how to **site** your digester correctly.

@@ -9,13 +9,13 @@
  *
  * Change VERSION to make every phone throw away its old saved copy.
  */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const CACHE = 'biogas-course-' + VERSION;
 const SCOPE = self.registration.scope;                       // e.g. https://learn.creativenergie.co.uk/
 const EXTRA_HOSTS = ['cdnjs.cloudflare.com'];                // js-yaml for the designer and sizing calculator
 const NEVER = /script\.google(usercontent)?\.com|docs\.google\.com|youtube\.com|ytimg\.com|googlevideo\.com/;
 // files the pages load from JavaScript, so they don't appear in any page's HTML
-const ALWAYS = ['_static/digester-config.yml', '_static/digester-build-quantities.yml'];
+const ALWAYS = ['_static/digester-config.yml'];
 const ASSET = /\.(css|js|png|jpe?g|gif|svg|webp|ico|woff2?|ttf|eot|yml|json|pdf)(\?|$)/i;
 
 self.addEventListener('install', function (e) {

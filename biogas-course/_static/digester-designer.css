@@ -33,7 +33,7 @@
 .dd-choice b{font-size:0.86rem;}
 #dd-country{width:100%;padding:0.55rem;border:2px solid #c8e6c9;border-radius:10px;font-size:0.92rem;background:#fff;}
 .dd-empty{text-align:center;color:#607d8b;padding:2rem 1rem;}
-.dd-hero{display:grid;grid-template-columns:1fr 1fr;gap:0.6rem;background:linear-gradient(135deg,#1b5e20,#43a047);border:none;color:#fff;}
+.dd-hero{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0.6rem;background:linear-gradient(135deg,#1b5e20,#43a047);border:none;color:#fff;}
 .dd-hero small{display:block;font-size:0.75rem;opacity:0.85;text-transform:uppercase;letter-spacing:0.05em;}
 .dd-hero b{display:block;font-size:2rem;font-weight:900;line-height:1.1;}
 .dd-hero span{font-size:0.78rem;opacity:0.9;}
@@ -61,4 +61,56 @@
 .dd-actions{display:flex;gap:0.5rem;flex-wrap:wrap;}
 .dd-actions button{flex:1;min-width:10rem;padding:0.65rem;border-radius:10px;border:2px solid #1b5e20;background:#1b5e20;color:#fff;font-weight:800;cursor:pointer;font-size:0.9rem;}
 .dd-actions button+button{background:#fff;color:#1b5e20;}
-@media print{.dd-form,.dd-actions,#dd-shared{display:none!important;}.dd-grid{grid-template-columns:1fr;}.dd-results{position:static;}}
+
+
+/* tabs, quick start and settings */
+.dd-tabs{display:flex;gap:0.4rem;margin:0 0 0.8rem;flex-wrap:wrap;}
+.dd-tabs button{flex:1;min-width:7rem;padding:0.6rem 0.8rem;border-radius:10px;border:2px solid #c8e6c9;background:#fff;color:#1b5e20;font-weight:800;font-size:0.92rem;cursor:pointer;}
+.dd-tabs button.on{background:#1b5e20;border-color:#1b5e20;color:#fff;}
+.dd-quick-b{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0.4rem;}
+.dd-quick-b button{padding:0.6rem 0.3rem;border-radius:10px;border:2px solid #1b5e20;background:#f1f8e9;color:#1b5e20;font-weight:900;font-size:0.92rem;cursor:pointer;}
+.dd-quick-b button:hover{background:#1b5e20;color:#fff;}
+.dd-percow-big{background:#f1f8e9;border-radius:10px;padding:0.5rem 0.7rem;font-size:0.95rem;margin:0.6rem 0;}
+.dd-percow-big small{display:block;color:#607d8b;}
+.dd-reset{border:1px solid #a5d6a7;background:#fff;color:#2e7d32;border-radius:8px;padding:0.35rem 0.7rem;font-size:0.8rem;cursor:pointer;}
+.dd-select{padding:0.45rem;border:2px solid #c8e6c9;border-radius:8px;background:#fff;font-size:0.88rem;max-width:11rem;}
+.dd-select.dd-wide{max-width:100%;width:100%;}
+.dd-lbl{display:block;font-size:0.78rem;font-weight:700;color:#455a64;margin:0.4rem 0;}
+.dd-lbl input,.dd-lbl select{display:block;width:100%;margin-top:0.2rem;padding:0.45rem;border:2px solid #c8e6c9;border-radius:8px;font-size:0.9rem;}
+.dd-p-head{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 0.6rem;}
+.dd-ptable input{width:6rem;text-align:right;padding:0.3rem;border:2px solid #c8e6c9;border-radius:6px;font-weight:700;}
+.dd-btn{width:100%;padding:0.65rem;border-radius:10px;border:2px solid #1b5e20;background:#1b5e20;color:#fff;font-weight:800;cursor:pointer;font-size:0.92rem;margin-top:0.3rem;}
+.dd-grp td{background:#f1f8e9;font-weight:800;color:#1b5e20;font-size:0.78rem;text-transform:uppercase;letter-spacing:0.03em;}
+.dd-actions-top{margin-bottom:0.8rem;}
+.dd-actions-top button{background:#ef6c00!important;border-color:#ef6c00!important;color:#fff!important;}
+.dd-2col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0.5rem;}
+@media (max-width:560px){.dd-2col,.dd-p-head{grid-template-columns:minmax(0,1fr);}.dd-hero{grid-template-columns:minmax(0,1fr) minmax(0,1fr);}.dd-hero-cost{grid-column:1/-1;}.dd-quick-b{grid-template-columns:repeat(2,minmax(0,1fr));}}
+.dd-results .dd-svg{max-height:none;border:1px solid #eceff1;border-radius:8px;margin:0.4rem 0;}
+/* the build guide */
+.dd-guide summary{cursor:pointer;list-style:none;}
+.dd-guide summary h4{display:inline;}
+.dd-guide summary::after{content:' ▾ open';font-size:0.8rem;color:#2e7d32;font-weight:700;}
+.dd-guide[open] summary::after{content:' ▴ close';}
+.dd-g-step{border-left:4px solid #a5d6a7;padding:0.2rem 0 0.2rem 0.8rem;margin:0.9rem 0;font-size:0.88rem;line-height:1.55;}
+.dd-g-step h5{margin:0 0 0.3rem;font-size:0.98rem;color:#1b5e20;display:flex;gap:0.5rem;align-items:center;}
+.dd-g-step h5 span{display:inline-flex;width:1.5rem;height:1.5rem;border-radius:50%;background:#1b5e20;color:#fff;align-items:center;justify-content:center;font-size:0.78rem;flex-shrink:0;}
+.dd-g-step ol,.dd-g-step ul{margin:0.3rem 0;padding-left:1.2rem;}
+.dd-g-step li{margin:0.25rem 0;}
+.dd-tip{background:#fff8e1;border-radius:8px;padding:0.4rem 0.6rem;font-size:0.84rem;}
+/* the printable site pack */
+.dd-site{display:none;}
+@media print{
+  html.dd-printing body *{visibility:hidden;}
+  html.dd-printing #dd-site,html.dd-printing #dd-site *{visibility:visible;}
+  html.dd-printing #dd-site{display:block;position:absolute;left:0;top:0;width:100%;font-family:Arial,sans-serif;font-size:10.5pt;color:#000;}
+  html:not(.dd-printing) .dd-form,html:not(.dd-printing) .dd-actions,html:not(.dd-printing) .dd-tabs,html:not(.dd-printing) #dd-shared{display:none!important;}
+  .dd-site-head{display:flex;justify-content:space-between;border-bottom:3px solid #1b5e20;padding-bottom:6px;margin-bottom:8px;}
+  .dd-site h3{color:#1b5e20;margin:10px 0 4px;font-size:13pt;}
+  .dd-site .dd-pb{page-break-before:always;}
+  .dd-site-grid .dd-svg{width:100%;max-height:none;page-break-inside:avoid;margin:4px 0;border:1px solid #ccc;}
+  .dd-site .dd-g-step{page-break-inside:avoid;border-left:3px solid #1b5e20;}
+  .dd-site .dd-table{font-size:9.5pt;}
+  @page{size:A4;margin:12mm;}
+}
+.dd-results .dd-svg-narrow,.dd-site .dd-svg-narrow{max-width:360px;display:block;margin-left:auto;margin-right:auto;}
+.dd-2col .dd-svg-narrow{max-width:100%;}

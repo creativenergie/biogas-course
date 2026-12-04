@@ -1,8 +1,8 @@
 # 🧮 Design Your Biogas Digester
 
-*Tell us about your animals, your cooking and where you live. We'll suggest the right size of fixed dome digester, how much gas it will make, and what you'll need to build it.*
+*Design your own CREATIVenergie Expanding Bag Digester. Tell us how many cows you have and what you cook, and you'll get the bag size, the gas it makes, drawings with every measurement, a step-by-step build guide, and a full materials list with costs.*
 
-Your design updates as you go. When you're happy, use **Copy a link to this design** to share it or save it for later.
+Start with a **quick start** size, or enter your own animals. Fine-tune anything in **⚙️ Settings**, and put in the prices where you live in **💲 Prices**. When you're happy, **download the site pack (PDF)** to take to the build, or copy a link to share your design.
 
 ```{raw} html
 <link rel="stylesheet" href="_static/digester-designer.css">
@@ -13,9 +13,10 @@ Your design updates as you go. When you're happy, use **Copy a link to this desi
 
 ## How it works
 
-- **Size:** we add up your daily feed and pick the smallest standard plant built for that much. In cooler places, slurry needs longer in the digester, so the plant is bigger. The standard sizes are 2, 4, 6, 8, 10, 15 and 20 m³.
-- **Gas:** each kind of feed makes a different amount of gas per kilogram. We show a typical day and a good day.
-- **Is it enough?** We add up the gas your stoves, lamps and other appliances use, and compare it with the gas made.
-- **Building it:** the dimensions, materials and labour come from CREATIVenergie's plant quantities spreadsheet for each standard size. Prices are set per country and are a rough guide only.
+- **Dung you can collect:** a cow makes about 10 kg of dung a day, but you can only collect it while the cows are penned (16 hours a day here) and you won't collect every bit (90%). That gives **6 kg per cow per day**. Change any of these in ⚙️ Settings.
+- **Size:** the slurry stays in the bag for the retention time (40 days in a warm climate, longer in the cold, and at least 95 days for toilet waste), plus room for about two-thirds of a day's gas. The designer picks the narrowest bag that isn't too long for its width, or you can choose the bag diameter yourself.
+- **Gas:** each kind of feed makes a different amount of gas per kilogram. We show a typical day and a good day, and check it against the stoves, lamps and other things you'll run.
+- **Building it:** the bag, pit, chamber and arch sizes, the bricks, cement, sand, stone, pipe and fittings all follow CREATIVenergie's *Biogas Plant Quantities Plastic Bag Expansion Displacement* spreadsheet (Rev12, October 2024). The drawings use the spreadsheet's labels (PL, AL, AD, IOD, Lio, Hi, Ho, HS).
+- **Costs:** the starting prices are from Eswatini and South Africa (October 2024), shown in US dollars and Rand. Add prices for your own area in 💲 Prices and save them: CREATIVenergie checks each price list before sharing it, so over time the designer will cover more places.
 
-All the figures come from CREATIVenergie's *Biogas Plant Quantities* spreadsheet (Rev03, July 2024), which is based on the Biogas Support Programme in Nepal. Want to learn how the sizing works? See [Session 2: Sizing](sessions/session2-sizing.md).
+New to biogas? Learn how it all works in the free course, starting with [Session 2: Sizing](sessions/session2-sizing.md) and [Session 7: Building](sessions/session7-building.md).

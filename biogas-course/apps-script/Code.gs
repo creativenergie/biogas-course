@@ -77,6 +77,12 @@ function doGet(e) {
     } else if (action === 'gameplay') {
       return handleGamePlay(e.parameter);
 
+    } else if (action === 'pricelists') {
+      return respond(priceLists(sheet, code));
+
+    } else if (action === 'pricesave') {
+      return handlePriceSave(sheet, code, e.parameter);
+
     } else if (action === 'leaderboard') {
       return respond(leaderboard(String(e.parameter.player || '')));
 
@@ -205,6 +211,88 @@ function handleGameScore(p) {
     after.prevBest = before.myBest;
     after.prevMonthBest = before.myMonthBest;
     return respond(after);
+  } finally {
+    lock.releaseLock();
+  }
+}
+
+// ── Price lists for the Digester Designer ──────────────────────────────────
+// People save local prices from the designer's 💲 Prices tab. Each list is kept
+// with the email address behind the course code, so people see their own lists
+// again even with a new code. Nobody else sees a list until CREATIVenergie ticks
+// "Approved" in the PriceLists sheet. Emails are never sent back to the page.
+const PRICE_SHEET = 'PriceLists';
+const PRICE_COLS  = ['ID', 'Email', 'Name', 'Currency', 'Per USD', 'Prices from', 'Items (JSON)', 'Approved', 'Created', 'Updated'];
+
+function getPriceSheet() {
+  const ss = SpreadsheetApp.openById(SPREADSHEET_ID);
+  let sheet = ss.getSheetByName(PRICE_SHEET);
+  if (!sheet) {
+    sheet = ss.insertSheet(PRICE_SHEET);
+    sheet.appendRow(PRICE_COLS);
+    sheet.setFrozenRows(1);
+    sheet.getRange(1, 1, 1, PRICE_COLS.length).setFontWeight('bold').setBackground('#e8f5e9');
+    sheet.getRange('H2:H').insertCheckboxes();
+  }
+  return sheet;
+}
+
+function emailForCode(regSheet, code) {
+  if (!/^BG-[A-Z2-9]{4}$/.test(code)) return '';
+  const data = regSheet.getDataRange().getValues();
+  for (let i = 1; i < data.length; i++) {
+    if (String(data[i][0]).trim().toUpperCase() === code) return String(data[i][2]).trim().toLowerCase();
+  }
+  return '';
+}
+
+function priceRowToList(r) {
+  let items = {};
+  try { items = JSON.parse(r[6] || '{}'); } catch (e) {}
+  return { id: String(r[0]), name: String(r[2]), currency: String(r[3]), per_usd: Number(r[4]) || '', date: String(r[5] || ''), items: items, approved: r[7] === true };
+}
+
+function priceLists(regSheet, code) {
+  const email = emailForCode(regSheet, code);
+  const rows = getPriceSheet().getDataRange().getValues().slice(1);
+  return {
+    success: true,
+    approved: rows.filter(function (r) { return r[7] === true; }).map(priceRowToList),
+    mine: email ? rows.filter(function (r) { return String(r[1]).toLowerCase() === email; }).map(priceRowToList) : []
+  };
+}
+
+function handlePriceSave(regSheet, code, p) {
+  const email = emailForCode(regSheet, code);
+  if (!email) return respond({ success: false, error: 'We couldn\'t find that course code. Please check it.' });
+  const name = String(p.name || '').trim().slice(0, 60);
+  const currency = String(p.currency || '').trim().slice(0, 10);
+  const perUsd = parseFloat(p.per_usd);
+  const date = String(p.date || '').trim().slice(0, 30);
+  if (!name || !currency || !(perUsd > 0)) return respond({ success: false, error: 'Please fill in the place, the currency and the exchange rate.' });
+  let items;
+  try { items = JSON.parse(p.items || '{}'); } catch (e) { return respond({ success: false, error: 'Bad price list.' }); }
+  const clean = {};
+  Object.keys(items).slice(0, 80).forEach(function (k) {
+    const v = Number(items[k]);
+    if (/^[a-z0-9]{1,20}$/.test(k) && v >= 0 && v < 1e9) clean[k] = v;
+  });
+  const lock = LockService.getScriptLock();
+  lock.waitLock(10000);
+  try {
+    const sheet = getPriceSheet(), now = new Date().toISOString();
+    const data = sheet.getDataRange().getValues();
+    const id = String(p.id || '');
+    for (let i = 1; i < data.length; i++) {
+      // update your own list; a change needs approving again
+      if (id && String(data[i][0]) === id && String(data[i][1]).toLowerCase() === email) {
+        sheet.getRange(i + 1, 3, 1, 8).setValues([[name, currency, perUsd, date, JSON.stringify(clean), false, data[i][8], now]]);
+        return respond({ success: true, id: id });
+      }
+    }
+    const newId = Utilities.getUuid().slice(0, 8);
+    sheet.appendRow([newId, email, name, currency, perUsd, date, JSON.stringify(clean), false, now, now]);
+    return respond({ success: true, id: newId });
   } finally {
     lock.releaseLock();
   }

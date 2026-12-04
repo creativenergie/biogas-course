@@ -264,13 +264,20 @@ Course goes live at: `https://YOUR_USERNAME.github.io/biogas-course`
 
 Public page: `digester-designer.md` (https://learn.creativenergie.co.uk/digester-designer.html). Anyone can open it without a course code, and every design can be shared as a link.
 
+It designs the **CREATIVenergie Expanding Bag Digester** from the "Biogas Plant Quantities Plastic Bag Expansion Displacement" spreadsheet (Vutsela Rev12, October 2024), and matches it exactly (checked for 7 sizes, 4–25 cows). It gives the bag, pit, chamber and arch sizes, six dimensioned drawings, a printable site pack with a 13-step build guide, and a materials list with costs in US dollars and Rand.
+
 | File | What it holds | How to change it |
 |---|---|---|
-| `_static/digester-config.yml` | Feeds and their gas yields, appliances, climates, the standard sizing chart, prices per country, and the course figures used by Session 2's calculators | Edit by hand, commit, push. The pages read it when they load. |
-| `_static/digester-build-quantities.yml` | Dimensions, materials and labour for each standard size (2–20 m³) | Generated: run `python scripts/digester_build_quantities.py "<spreadsheet>.xlsx"` (needs LibreOffice and openpyxl) |
-| `_static/digester-designer.js` / `.css` | The designer's calculations and layout | Code |
+| `_static/digester-config.yml` | Course figures, feeds, appliances, climates, dung collection (10 kg × 16 h ÷ 24 × 90% = 6 kg), the bag design constants, and the Eswatini/South Africa price list | Edit by hand, commit, push. The pages read it when they load. |
+| `_static/digester-designer.js` / `.css` | The calculations, drawings, build guide, site pack and page | Code |
+| Google Sheet, `PriceLists` tab | Price lists people save from the 💲 Prices tab, kept with their email | Tick **Approved** to share a list with everyone |
 
-Prices in the settings file are from 2011 and only Kenya and Ghana have any. Add a country by copying a country block.
+**For CREATIVenergie to check:**
+- [ ] The spreadsheet counts cement and sand for a ferro-cement roof even when the cover is pond-liner offcuts (R160–570). The designer leaves them out.
+- [ ] Bag sizes below 1.2 m across (0.8–1.1 m, for 1–2 cows) go beyond the spreadsheet's chart.
+- [ ] The diameter rule (the narrowest bag no more than 1.7 × as long as it is wide) is mine; the spreadsheet chart picks sizes by hand.
+- [ ] The exchange rate (R18 to $1) and the gas pipe being bought twice over (as in the spreadsheet).
+- [ ] The build guide's working space (15 cm round each chamber) and 50 cm example string height.
 
 ---
 

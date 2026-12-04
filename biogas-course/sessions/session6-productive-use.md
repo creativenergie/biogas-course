@@ -32,7 +32,7 @@ A biogas flame is not as hot as firewood or LPG, so cooking can take longer. The
 ### 2. Keep the flame under the pot
 
 ```{figure} ../assets/cooking-flame-under-pot.jpg
-:alt: A pot on a biogas stove. Tick: the flame stays under the pot. Cross: the flame wraps around the sides of the pot
+:alt: A pot on a biogas stove, with a tick where the flame stays under the pot and a cross where the flame wraps around the sides of the pot
 :width: 65%
 
 Keep the flame under the pot (✓). If it wraps around the sides (✗), the heat escapes into the air.
