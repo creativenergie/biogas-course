@@ -383,11 +383,55 @@ document.addEventListener('DOMContentLoaded', function () {
     || path.endsWith('/biogas-course/')
     || /\/biogas-course\/?$/.test(path);
   // Public tools anyone can open from a shared link, without a course code
-  const isPublic = /\/(digester-designer|game-biogaz)(\.html)?$/.test(path);
+  const isPublic = /\/digester-designer(\.html)?$/.test(path);
 
   if (!isAccessGranted() && !onIntro && !isPublic) {
     showAccessOverlay();
+  } else if (isPublic && !isAccessGranted()) {
+    guestMode(path);
   } else {
     renderProgressBar();
   }
 });
+
+// ── Guest mode for the public pages (game and designer) ────────────────────
+// People who arrive from a shared link, without registering, see only that page:
+// no course menu, search or next/previous links, and any link into the course goes to sign-up.
+function guestMode(path) {
+  document.documentElement.classList.add('bg-guest');
+  const css = document.createElement('style');
+  css.textContent = `
+    html.bg-guest .bd-sidebar-primary, html.bg-guest .bd-sidebar-secondary,
+    html.bg-guest .primary-toggle, html.bg-guest .secondary-toggle,
+    html.bg-guest .search-button__wrapper, html.bg-guest .search-button-field, html.bg-guest .search-button__search-container,
+    html.bg-guest .search-button__overlay, html.bg-guest .bd-search,
+    html.bg-guest .prev-next-footer, html.bg-guest .prev-next-area, html.bg-guest .page-toc,
+    html.bg-guest #bo-pill, html.bg-guest #bo-panel { display: none !important; }
+    html.bg-guest .bd-main .bd-content .bd-article-container { max-width: 100%; }
+    #bg-guest-banner { font-family: sans-serif; background: #1b5e20; color: #fff; padding: 0.55rem 1rem;
+      text-align: center; font-size: 0.92rem; line-height: 1.5; }
+    #bg-guest-banner a { color: #fff; font-weight: 800; text-decoration: underline; white-space: nowrap; }`;
+  document.head.appendChild(css);
+
+  // the home page (with the sign-up form), relative to this page
+  const signup = new URL(/\/sessions\//.test(path) ? '../intro.html#reg-form' : 'intro.html#reg-form', location.href).href;
+  const what = '🧮 This free tool is from CREATIVenergie.';
+  const banner = document.createElement('div');
+  banner.id = 'bg-guest-banner';
+  banner.innerHTML = what + ' Want to learn to design and build a real biogas digester? '
+    + '<a href="' + signup + '">Sign up for the free Biogas Training Course →</a>';
+  document.body.insertBefore(banner, document.body.firstChild);
+
+  // links into the rest of the course go to sign-up instead
+  document.addEventListener('click', function (e) {
+    const a = e.target.closest && e.target.closest('a[href]');
+    if (!a) return;
+    let u; try { u = new URL(a.getAttribute('href'), location.href); } catch (err) { return; }
+    if (u.origin !== location.origin || !/\.html$|\/$/.test(u.pathname)) return;        // other sites, files and pictures are fine
+    if (u.pathname === location.pathname) return;                                         // links within this page
+    if (/\/(intro|index)\.html$|\/$/.test(u.pathname) && !/\/sessions\//.test(u.pathname)) return; // the home page, to sign up
+    if (/\/digester-designer\.html$/.test(u.pathname)) return;                            // the designer itself
+    e.preventDefault();
+    location.href = signup;
+  }, true);
+}

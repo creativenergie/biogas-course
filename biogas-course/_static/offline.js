@@ -36,6 +36,7 @@
   function mb(n) { return (n / 1e6).toFixed(n < 1e7 ? 1 : 0) + ' MB'; }
 
   function ui(reg) {
+    try { if (localStorage.getItem('biogas_access_granted') !== 'true') return; } catch (e) { return; }   // only for registered learners
     var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
     var pill = document.createElement('button'); pill.id = 'bo-pill'; pill.type = 'button';
     document.body.appendChild(pill);

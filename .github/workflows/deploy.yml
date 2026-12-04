@@ -32,6 +32,10 @@ jobs:
         working-directory: biogas-course
         run: pip install -r requirements.txt
 
+      - name: Build the stand-alone game page
+        working-directory: biogas-course
+        run: python scripts/build_game_page.py
+
       - name: Inject config secrets
         working-directory: biogas-course
         env:

@@ -28,6 +28,7 @@ TARGET_FILES = [
     '_static/progress.js',
     '_static/quiz.js',
     'intro.md',
+    '_root/game/index.html',
 ]
 
 missing = [k for k in PLACEHOLDERS if not os.environ.get(k)]

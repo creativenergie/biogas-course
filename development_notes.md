@@ -277,7 +277,9 @@ Prices in the settings file are from 2011 and only Kenya and Ghana have any. Add
 ## Offline use, game link and play counts (4 December 2026)
 
 - **Offline:** `_root/sw.js` (service worker, copied to the site root) and `_static/offline.js` (the "📥 Use offline" button). Pages are saved as learners visit them; "Save the whole course" saves everything (~25 MB). Online, pages, scripts and settings are always fetched fresh. Change `VERSION` in `sw.js` to make phones drop their saved copy.
-- **Public game link:** https://learn.creativenergie.co.uk/game/ (`_root/game/index.html` redirects to the game with `?from=link`). The game page needs no course code, like the Digester Designer (`isPublic` in `progress.js`).
+- **Public game link:** https://learn.creativenergie.co.uk/game/ is a page of its own with just the game, a sign-up link for the course and a "Support CREATIVenergie" link (Stewardship). It's built from the game in `sessions/game-biogaz.md` by `scripts/build_game_page.py` (the deploy workflow runs it; run it yourself to preview). It has no course menu or links into the course, so it isn't a way round registration. The course's own game page still needs a code.
+- **Digester Designer** stays public; visitors who haven't registered see it in "guest mode" (no course menu, search or next/previous links, a sign-up banner, and links into the course go to sign-up).
+- The game's end screen asks players to support CREATIVenergie (https://www.stewardship.org.uk/partners/creativenergie).
 - **Play counts:** each game start calls the Apps Script `gameplay` action (random player id, course or link, phone or computer; no personal details). Totals are in the "Game stats" tab of the Google Sheet.
 - **Build animation:** `_static/build-animation.js`, shown in Session 7.
 - Jupyter Book includes each `html_js_files` script twice on every page (it was already doing this). `offline.js` guards against it; `progress.js` and `quiz.js` don't.

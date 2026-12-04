@@ -3712,9 +3712,18 @@ window.showFinal=function(reason){
       :'Every good technician has a bad season. Think about what went wrong, then try again. I know you can do it!')
     +reviewHtml('all')+sessionTable()
     +'<div class="wk-sec">🏆 Leaderboard</div><div id="bg-lb">'+lbLoading()+'</div>'
+    +supportHtml()
     +'<button class="wk-go" onclick="closeModal();bgReset();">▶ Play again</button>');
   lbSubmitFinal();
 };
+// the end screen asks players to support CREATIVenergie's real biogas training (and, on the public game page, to take the course)
+function supportHtml(){
+  return '<div style="background:#f1f8e9;border:2px solid #a5d6a7;border-radius:10px;padding:0.55rem 0.7rem;margin:0.6rem 0 0.2rem;font-size:0.8rem;line-height:1.55;color:#33691e;">'
+    +'<b>💚 Bio-Gaz is a game. The families are real.</b> CREATIVenergie trains people to build and look after biogas digesters like the ones in this game, so more families can cook with clean gas. '
+    +'<a href="https://www.stewardship.org.uk/partners/creativenergie" target="_blank" rel="noopener" style="display:inline-block;margin-top:0.35rem;background:#1b5e20;color:#fff;font-weight:800;padding:0.3rem 0.8rem;border-radius:8px;text-decoration:none;">Support CREATIVenergie →</a>'
+    +(window.BG_STANDALONE?' <a href="'+window.BG_STANDALONE.course+'" style="display:inline-block;margin-top:0.35rem;border:2px solid #1b5e20;color:#1b5e20;font-weight:800;padding:0.2rem 0.7rem;border-radius:8px;text-decoration:none;">📚 Take the free course</a>':'')
+    +'</div>';
+}
 triggerGameOver=function(reason){
   stopTimer();G.phase='gameover';
   var st=vStats();st.met=false;st.left=0;recordVillage(st);
@@ -3860,7 +3869,7 @@ window.bgBoard=function(){
 function lbPlay(){
   var url=lbUrl();if(!url)return;
   var granted=false;try{granted=localStorage.getItem('biogas_access_granted')==='true';}catch(e){}
-  var from=/[?&]from=link\b/.test(location.search)||!granted?'link':'course';
+  var from=window.BG_STANDALONE||/[?&]from=link\b/.test(location.search)||!granted?'link':'course';
   var device=window.matchMedia&&window.matchMedia('(pointer:coarse)').matches?'phone':'computer';
   try{fetch(url+'?action=gameplay&player='+lbPlayer()+'&from='+from+'&device='+device,{mode:'no-cors'});}catch(e){}
 }
