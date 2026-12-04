@@ -371,8 +371,8 @@ These are CREATIVenergie Expanding Bag Digesters, sized the way this session tea
 
 | Cows | Dung a day | Water a day | Bag size | Bag (across × long) | Gas a day | Cooking time (small stove) |
 |---|---|---|---|---|---|---|
-| **1** | 6 kg | 6 litres | **0.6 m³** | 0.80 × 1.27 m | 0.24 m³ | 44 min |
-| **2** | 12 kg | 12 litres | **1.3 m³** | 1.00 × 1.63 m | 0.48 m³ | 1.5 hours |
+| **1** | 6 kg | 6 litres | **0.6 m³** | 1.20 × 0.56 m | 0.24 m³ | 44 min |
+| **2** | 12 kg | 12 litres | **1.3 m³** | 1.20 × 1.13 m | 0.48 m³ | 1.5 hours |
 | **3** | 18 kg | 18 litres | **1.9 m³** | 1.20 × 1.69 m | 0.72 m³ | 2 hours |
 | **4** | 24 kg | 24 litres | **2.6 m³** | 1.30 × 1.92 m | 0.96 m³ | 3 hours |
 | **6** | 36 kg | 36 litres | **3.8 m³** | 1.50 × 2.17 m | 1.44 m³ | 4.5 hours |

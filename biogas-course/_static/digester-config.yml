@@ -151,7 +151,7 @@ bag_design:
   bag_pull_m: 0.4            # bag pulled out of each chamber
   outlet_below_top_m: 0.05   # the outlet top sits this far below the top of the bag
   inlet_above_outlet_m: 0.15
-  diameters_m: [0.8, 0.9, 1.0, 1.1, 1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.1, 2.16]   # bag sizes to choose from (0.8–1.1 m are below the spreadsheet chart: CHECK)
+  diameters_m: [1.2, 1.3, 1.4, 1.5, 1.6, 1.7, 1.8, 1.9, 2.0, 2.1, 2.16]   # bag sizes to choose from (no bags under 1.2 m)
   max_length_to_diameter: 1.7   # the designer picks the smallest bag no longer than this
   brick: {width: 0.09, length: 0.39, height: 0.19, joint: 0.01, wastage: 0.05}
   manhole: {size: 0.47, depth: 0.36, lid_depth: 0.065}   # water drain manhole

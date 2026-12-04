@@ -273,8 +273,7 @@ It designs the **CREATIVenergie Expanding Bag Digester** from the "Biogas Plant 
 | Google Sheet, `PriceLists` tab | Price lists people save from the 💲 Prices tab, kept with their email | Tick **Approved** to share a list with everyone |
 
 **For CREATIVenergie to check:**
-- [ ] The spreadsheet counts cement and sand for a ferro-cement roof even when the cover is pond-liner offcuts (R160–570). The designer leaves them out.
-- [ ] Bag sizes below 1.2 m across (0.8–1.1 m, for 1–2 cows) go beyond the spreadsheet's chart.
+- [x] No ferro-cement: the spreadsheet counts cement and sand for a ferro-cement roof even with a pond-liner cover (R160–570); the designer leaves them out (confirmed). No bags under 1.2 m across (confirmed).
 - [ ] The diameter rule (the narrowest bag no more than 1.7 × as long as it is wide) is mine; the spreadsheet chart picks sizes by hand.
 - [ ] The exchange rate (R18 to $1) and the gas pipe being bought twice over (as in the spreadsheet).
 - [ ] The build guide's working space (15 cm round each chamber) and 50 cm example string height.
